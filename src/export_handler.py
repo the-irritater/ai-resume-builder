@@ -249,14 +249,20 @@ def generate_pdf(resume_text: str, candidate_name: str = "Candidate") -> bytes:
             bullet_text = line.lstrip('-*• ').strip()
             pdf.set_font('Helvetica', '', 10)
             pdf.set_text_color(50, 50, 50)
-            pdf.multi_cell(0, 5, '  - ' + bullet_text)
+            try:
+                pdf.multi_cell(0, 5, '  - ' + bullet_text)
+            except Exception:
+                pass
             continue
 
         # Job title/company lines
         if '|' in line and any(char.isdigit() for char in line):
             pdf.set_font('Helvetica', 'B', 11)
             pdf.set_text_color(33, 33, 33)
-            pdf.cell(0, 7, line, new_x="LMARGIN", new_y="NEXT")
+            try:
+                pdf.cell(0, 7, line, new_x="LMARGIN", new_y="NEXT")
+            except Exception:
+                pass
             continue
 
         # Default text
