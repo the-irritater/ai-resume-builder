@@ -10,7 +10,7 @@ Looking for a challenging Data Analyst role where I can contribute to business g
 
 EXPERIENCE
 
-Data Assistant | StartupXYZ | June 2022 - Present
+Data Assistant | StartupXYZ | June 2024 - Present
 - Created weekly reports for management using Excel spreadsheets
 - Worked with SQL databases to pull data for various team requests
 - Helped the marketing team track campaign performance metrics
@@ -18,7 +18,7 @@ Data Assistant | StartupXYZ | June 2022 - Present
 - Assisted in building basic charts and visualizations for presentations
 - Participated in team meetings and provided data support
 
-Research Intern | University Analytics Lab | Jan 2021 - May 2022
+Research Intern | University Analytics Lab | Jan 2024 - May 2025
 - Conducted statistical analysis on research datasets using R
 - Cleaned and preprocessed survey data with 10,000+ responses
 - Created summary reports and visualizations for faculty presentations
@@ -26,9 +26,9 @@ Research Intern | University Analytics Lab | Jan 2021 - May 2022
 - Collaborated with a team of 4 researchers on a published study
 
 EDUCATION
-Bachelor of Science in Mathematics
-State University | Graduated May 2022
-- GPA: 3.6/4.0
+Bachelor of Science in Statistics
+State University | Graduated May 2023
+- CGPA: 9.15/10
 - Relevant Coursework: Statistics, Linear Algebra, Calculus, Database Management, Intro to Computer Science
 
 SKILLS
