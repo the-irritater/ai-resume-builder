@@ -94,7 +94,7 @@ def _extract_from_pdf(file_data) -> str:
     text_parts = []
     with pdfplumber.open(file_data) as pdf:
         for page in pdf.pages:
-            page_text = page.extract_text()
+            page_text = page.extract_text(x_tolerance=1.5)
             if page_text:
                 text_parts.append(page_text)
 

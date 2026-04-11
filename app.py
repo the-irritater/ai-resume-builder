@@ -274,18 +274,18 @@ with st.sidebar:
             try:
                 jd_path = DATA_DIR / "sample_jds" / "data_analyst_techcorp.txt"
                 with open(jd_path, "r") as f:
-                    st.session_state['sample_jd'] = f.read()
+                    st.session_state['jd_input'] = f.read()
             except Exception as e:
-                st.session_state['sample_jd'] = f"Failed to load: {str(e)}"
+                st.session_state['jd_input'] = f"Failed to load: {str(e)}"
 
     with col_s2:
         if st.button("📋 Sample Resume", use_container_width=True):
             try:
                 cv_path = DATA_DIR / "sample_resumes" / "sample_resume_moderate.txt"
                 with open(cv_path, "r") as f:
-                    st.session_state['sample_resume'] = f.read()
+                    st.session_state['resume_input'] = f.read()
             except Exception as e:
-                st.session_state['sample_resume'] = f"Failed to load: {str(e)}"
+                st.session_state['resume_input'] = f"Failed to load: {str(e)}"
 
     st.markdown("---")
 
@@ -328,7 +328,6 @@ with input_tab:
         st.markdown("### 📄 Job Description")
         jd_input = st.text_area(
             "Paste the job description here",
-            value=st.session_state.get('sample_jd', ''),
             height=400,
             placeholder="Paste the full job description including responsibilities, requirements, and preferred qualifications...",
             key="jd_input",
@@ -346,7 +345,6 @@ with input_tab:
 
         resume_input = st.text_area(
             "Or paste your resume text",
-            value=st.session_state.get('sample_resume', ''),
             height=350,
             placeholder="Paste your complete resume text here...",
             key="resume_input",
