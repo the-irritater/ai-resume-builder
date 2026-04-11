@@ -1,12 +1,10 @@
 SANMAN KADAM
 Data Analyst
 sanman.kadam@email.com | (555) 123-4567 | linkedin.com/in/sanmankadam | github.com/the-irritater
-San Francisco, CA
+Maharashtra, India
 
 SUMMARY
-Detail-oriented data professional with 2 years of experience in data analysis and reporting.
-Skilled at working with databases, creating reports, and helping teams make data-informed decisions.
-Looking for a challenging Data Analyst role where I can contribute to business growth through analytics.
+Detail-oriented Statistics graduate with a strong foundation in data analytics, Python programming, and statistical modeling. Passionate about transforming raw data into actionable business insights. Looking to leverage academic training and hands-on project experience in an entry-level Data Analyst role to drive data-informed decisions.
 
 EXPERIENCE
 
