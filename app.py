@@ -201,11 +201,7 @@ st.markdown("""
     }
 
     /* Sidebar */
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #f8f7ff 0%, #eee8ff 100%);
-    }
     [data-testid="stSidebar"] h1 {
-        color: #302b63;
         font-size: 1.3rem;
     }
 
