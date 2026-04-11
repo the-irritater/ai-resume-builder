@@ -271,18 +271,22 @@ with st.sidebar:
     with col_s1:
         if st.button("📄 Sample JD", use_container_width=True):
             try:
-                with open("data/sample_jds/data_analyst_techcorp.txt", "r") as f:
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+                jd_path = os.path.join(base_dir, "data", "sample_jds", "data_analyst_techcorp.txt")
+                with open(jd_path, "r") as f:
                     st.session_state['sample_jd'] = f.read()
-            except Exception:
-                st.session_state['sample_jd'] = ""
+            except Exception as e:
+                st.session_state['sample_jd'] = f"Failed to load: {str(e)}"
 
     with col_s2:
         if st.button("📋 Sample Resume", use_container_width=True):
             try:
-                with open("data/sample_resumes/sample_resume_moderate.txt", "r") as f:
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+                cv_path = os.path.join(base_dir, "data", "sample_resumes", "sample_resume_moderate.txt")
+                with open(cv_path, "r") as f:
                     st.session_state['sample_resume'] = f.read()
-            except Exception:
-                st.session_state['sample_resume'] = ""
+            except Exception as e:
+                st.session_state['sample_resume'] = f"Failed to load: {str(e)}"
 
     st.markdown("---")
 

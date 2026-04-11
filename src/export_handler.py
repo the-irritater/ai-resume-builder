@@ -262,7 +262,10 @@ def generate_pdf(resume_text: str, candidate_name: str = "Candidate") -> bytes:
         # Default text
         pdf.set_font('Helvetica', '', 10)
         pdf.set_text_color(50, 50, 50)
-        pdf.multi_cell(0, 5, line)
+        try:
+            pdf.multi_cell(0, 5, line)
+        except Exception:
+            pass
 
     # Return as bytes (fpdf2 returns bytearray, Streamlit needs bytes)
     return bytes(pdf.output())
