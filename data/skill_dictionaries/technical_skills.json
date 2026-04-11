@@ -1,0 +1,63 @@
+{
+    "data_analysis": [
+        "sql", "python", "r", "excel", "tableau", "power bi", "looker",
+        "sas", "spss", "stata", "matlab", "julia"
+    ],
+    "programming": [
+        "python", "r", "sql", "java", "scala", "c++", "c#", "javascript",
+        "typescript", "go", "rust", "bash", "shell scripting", "vba"
+    ],
+    "data_engineering": [
+        "etl", "elt", "data pipeline", "data warehousing", "data modeling",
+        "data architecture", "data governance", "data quality",
+        "dimensional modeling", "star schema", "snowflake schema"
+    ],
+    "machine_learning": [
+        "machine learning", "deep learning", "neural networks", "nlp",
+        "natural language processing", "computer vision", "reinforcement learning",
+        "supervised learning", "unsupervised learning", "classification",
+        "regression", "clustering", "time series", "forecasting",
+        "recommendation systems", "anomaly detection", "feature engineering",
+        "model evaluation", "cross-validation", "hyperparameter tuning"
+    ],
+    "statistics": [
+        "statistics", "statistical analysis", "hypothesis testing",
+        "a/b testing", "probability", "bayesian", "regression analysis",
+        "anova", "chi-square", "t-test", "p-value", "confidence interval",
+        "correlation", "causation", "experimental design",
+        "statistical modeling", "descriptive statistics", "inferential statistics"
+    ],
+    "visualization": [
+        "data visualization", "dashboard", "reporting", "charts",
+        "graphs", "infographics", "storytelling with data",
+        "interactive dashboards", "kpi tracking"
+    ],
+    "databases": [
+        "mysql", "postgresql", "mongodb", "sqlite", "oracle",
+        "sql server", "redis", "cassandra", "dynamodb", "neo4j",
+        "firebase", "supabase", "mariadb"
+    ],
+    "python_libraries": [
+        "pandas", "numpy", "scikit-learn", "tensorflow", "pytorch",
+        "keras", "matplotlib", "seaborn", "plotly", "scipy",
+        "statsmodels", "xgboost", "lightgbm", "catboost", "nltk",
+        "spacy", "transformers", "huggingface", "opencv", "pillow",
+        "flask", "django", "fastapi", "streamlit", "beautifulsoup",
+        "scrapy", "selenium", "requests", "airflow", "dask", "pyspark"
+    ],
+    "big_data": [
+        "hadoop", "spark", "pyspark", "hive", "kafka", "flink",
+        "mapreduce", "hdfs", "presto", "trino", "databricks",
+        "data lake", "data lakehouse"
+    ],
+    "bi_tools": [
+        "tableau", "power bi", "looker", "qlik", "metabase",
+        "superset", "google data studio", "domo", "sisense",
+        "microstrategy", "cognos", "crystal reports"
+    ],
+    "spreadsheets": [
+        "excel", "google sheets", "pivot tables", "vlookup",
+        "hlookup", "index match", "macros", "conditional formatting",
+        "data validation", "power query", "power pivot"
+    ]
+}

@@ -1,0 +1,40 @@
+Job Title: Business Analyst
+
+Company: FinanceHub Corp.
+
+Location: New York, NY (On-site)
+
+About the Role:
+We are seeking a Business Analyst to bridge the gap between business stakeholders and technical teams. You will gather requirements, analyze business processes, and translate business needs into technical specifications that drive product improvements and operational efficiency.
+
+Responsibilities:
+- Gather and document business requirements through stakeholder interviews and workshops
+- Analyze existing business processes and identify areas for improvement and automation
+- Create detailed functional specifications, user stories, and acceptance criteria
+- Develop process flow diagrams, wireframes, and data models
+- Perform gap analysis between current state and desired future state
+- Collaborate with engineering teams to ensure technical solutions meet business needs
+- Track project progress and report status to senior management
+- Conduct user acceptance testing (UAT) and facilitate feedback sessions
+- Build reports and dashboards to monitor business performance metrics
+- Support data-driven decision making through ad-hoc analysis
+
+Requirements:
+- Bachelor's degree in Business Administration, Information Systems, Finance, or related field
+- 3+ years of experience as a Business Analyst or similar role
+- Strong proficiency in SQL for data extraction and analysis
+- Experience with business intelligence tools (Tableau, Power BI, or Looker)
+- Proficiency in Microsoft Office Suite, especially Excel (pivot tables, VLOOKUP, macros)
+- Excellent written and verbal communication skills
+- Experience with Agile/Scrum methodology
+- Strong analytical and problem-solving skills
+- Experience creating process documentation and workflow diagrams (Visio, Lucidchart)
+
+Preferred Qualifications:
+- CBAP or CCBA certification
+- Experience with JIRA and Confluence
+- Knowledge of financial systems and processes
+- Experience with Python or R for data analysis
+- Familiarity with API integrations and system architecture
+- Six Sigma or Lean methodology experience
+- Experience in financial services industry

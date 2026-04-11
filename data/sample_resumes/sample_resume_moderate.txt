@@ -1,0 +1,40 @@
+JANE DOE
+Data Analyst
+jane.doe@email.com | (555) 123-4567 | linkedin.com/in/janedoe | github.com/janedoe
+San Francisco, CA
+
+SUMMARY
+Detail-oriented data professional with 2 years of experience in data analysis and reporting.
+Skilled at working with databases, creating reports, and helping teams make data-informed decisions.
+Looking for a challenging Data Analyst role where I can contribute to business growth through analytics.
+
+EXPERIENCE
+
+Data Assistant | StartupXYZ | June 2022 - Present
+- Created weekly reports for management using Excel spreadsheets
+- Worked with SQL databases to pull data for various team requests
+- Helped the marketing team track campaign performance metrics
+- Used Python scripts to clean and process customer data
+- Assisted in building basic charts and visualizations for presentations
+- Participated in team meetings and provided data support
+
+Research Intern | University Analytics Lab | Jan 2021 - May 2022
+- Conducted statistical analysis on research datasets using R
+- Cleaned and preprocessed survey data with 10,000+ responses
+- Created summary reports and visualizations for faculty presentations
+- Applied regression analysis to identify factors affecting student outcomes
+- Collaborated with a team of 4 researchers on a published study
+
+EDUCATION
+Bachelor of Science in Mathematics
+State University | Graduated May 2022
+- GPA: 3.6/4.0
+- Relevant Coursework: Statistics, Linear Algebra, Calculus, Database Management, Intro to Computer Science
+
+SKILLS
+Technical: SQL, Python, R, Excel, statistics, data cleaning, data entry
+Tools: Microsoft Office, Google Workspace, Jupyter Notebook
+Soft Skills: teamwork, attention to detail, time management
+
+CERTIFICATIONS
+- Google Data Analytics Professional Certificate (in progress)

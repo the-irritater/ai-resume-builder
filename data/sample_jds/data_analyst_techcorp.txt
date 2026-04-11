@@ -1,0 +1,38 @@
+Job Title: Data Analyst
+
+Company: TechCorp Inc.
+
+Location: San Francisco, CA (Hybrid)
+
+About the Role:
+We are looking for a Data Analyst to join our Business Intelligence team. You will analyze large datasets, build dashboards, and provide actionable insights to drive business decisions across marketing, product, and operations teams.
+
+Responsibilities:
+- Analyze large datasets using SQL and Python to identify trends, patterns, and actionable insights
+- Build and maintain interactive dashboards in Tableau and Power BI for executive stakeholders
+- Collaborate with cross-functional teams including Product, Marketing, and Engineering to define and track KPIs
+- Automate recurring reports and data pipelines to improve operational efficiency
+- Perform A/B testing analysis and provide statistical recommendations
+- Present findings and data-driven recommendations to non-technical stakeholders
+- Develop and maintain documentation for data processes, metrics definitions, and reporting standards
+- Monitor data quality and implement validation checks to ensure accuracy
+
+Requirements:
+- Bachelor's degree in Statistics, Mathematics, Computer Science, Economics, or related quantitative field
+- 2+ years of experience in data analysis or business intelligence
+- Proficiency in SQL (complex queries, window functions, CTEs)
+- Strong skills in Python (pandas, numpy, matplotlib/seaborn)
+- Experience with Tableau or Power BI for dashboard creation
+- Solid understanding of statistical concepts (hypothesis testing, regression, A/B testing)
+- Strong communication skills with ability to present technical findings to non-technical audiences
+- Experience working with large datasets (millions of rows)
+- Familiarity with data warehousing concepts
+
+Preferred Qualifications:
+- Experience with cloud platforms (AWS, GCP, or Azure)
+- Knowledge of Snowflake or similar cloud data warehouses
+- Experience with Git version control
+- Familiarity with ETL processes and data pipeline tools (Airflow, dbt)
+- Google Data Analytics Professional Certificate or similar certification
+- Experience with A/B testing frameworks
+- Knowledge of machine learning fundamentals

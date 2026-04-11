@@ -1,0 +1,49 @@
+{
+    "action_verbs": {
+        "analysis": [
+            "analyzed", "assessed", "audited", "calculated", "compared",
+            "computed", "diagnosed", "evaluated", "examined", "explored",
+            "forecasted", "identified", "inspected", "interpreted",
+            "investigated", "mapped", "measured", "modeled", "monitored",
+            "predicted", "profiled", "quantified", "researched",
+            "reviewed", "studied", "surveyed", "tested", "tracked",
+            "validated", "verified"
+        ],
+        "development": [
+            "architected", "automated", "built", "coded", "configured",
+            "created", "debugged", "deployed", "designed", "developed",
+            "engineered", "established", "implemented", "integrated",
+            "launched", "maintained", "migrated", "optimized",
+            "programmed", "prototyped", "rebuilt", "refactored",
+            "reengineered", "resolved", "revamped", "scaled",
+            "standardized", "streamlined", "upgraded"
+        ],
+        "leadership": [
+            "advised", "championed", "coached", "coordinated",
+            "directed", "facilitated", "guided", "led", "managed",
+            "mentored", "orchestrated", "organized", "oversaw",
+            "pioneered", "planned", "prioritized", "spearheaded",
+            "supervised", "trained"
+        ],
+        "communication": [
+            "authored", "briefed", "clarified", "communicated",
+            "conveyed", "delivered", "demonstrated", "documented",
+            "drafted", "edited", "illustrated", "informed",
+            "presented", "proposed", "published", "recommended",
+            "reported", "summarized", "translated", "wrote"
+        ],
+        "improvement": [
+            "accelerated", "achieved", "advanced", "boosted",
+            "consolidated", "decreased", "eliminated", "enhanced",
+            "exceeded", "expanded", "expedited", "improved",
+            "increased", "maximized", "minimized", "modernized",
+            "reduced", "refined", "revitalized", "simplified",
+            "strengthened", "transformed"
+        ],
+        "collaboration": [
+            "aligned", "bridged", "collaborated", "contributed",
+            "cooperated", "engaged", "fostered", "liaised",
+            "partnered", "supported", "united"
+        ]
+    }
+}
