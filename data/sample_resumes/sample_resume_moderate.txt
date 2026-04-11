@@ -1,6 +1,6 @@
-JANE DOE
+SANMAN KADAM
 Data Analyst
-jane.doe@email.com | (555) 123-4567 | linkedin.com/in/janedoe | github.com/janedoe
+sanman.kadam@email.com | (555) 123-4567 | linkedin.com/in/sanmankadam | github.com/the-irritater
 San Francisco, CA
 
 SUMMARY
