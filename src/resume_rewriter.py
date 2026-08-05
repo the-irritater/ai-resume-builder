@@ -46,14 +46,14 @@ def tailor_resume(
     changes = []
     keywords_added = []
 
-    # --- 1. Enhance the title/header ---
+    # - 1. Enhance the title/header -
     enhanced_header = _enhance_header(
         contact, parsed_jd.get('title', ''), original_text
     )
     if enhanced_header['changed']:
         changes.append(enhanced_header['change_description'])
 
-    # --- 2. Enhance the summary section ---
+    # - 2. Enhance the summary section -
     original_summary = sections.get('summary', sections.get('header', ''))
     enhanced_summary = _enhance_summary(
         original_summary, jd_keywords, parsed_jd, missing_by_cat
@@ -62,7 +62,7 @@ def tailor_resume(
         changes.append(enhanced_summary['change_description'])
         keywords_added.extend(enhanced_summary['keywords_added'])
 
-    # --- 3. Enhance the skills section ---
+    # - 3. Enhance the skills section -
     original_skills = sections.get('skills', '')
     enhanced_skills = _enhance_skills_section(
         original_skills, missing_by_cat, match_results
@@ -71,7 +71,7 @@ def tailor_resume(
         changes.append(enhanced_skills['change_description'])
         keywords_added.extend(enhanced_skills['keywords_added'])
 
-    # --- 4. Enhance experience bullets ---
+    # - 4. Enhance experience bullets -
     original_experience = sections.get('experience', '')
     enhanced_experience = _enhance_experience(
         original_experience, jd_keywords, missing_by_cat
@@ -80,19 +80,19 @@ def tailor_resume(
         changes.extend(enhanced_experience['change_descriptions'])
         keywords_added.extend(enhanced_experience['keywords_added'])
 
-    # --- 5. Enhance education section ---
+    # - 5. Enhance education section -
     original_education = sections.get('education', '')
     enhanced_education = _enhance_education(
         original_education, jd_keywords
     )
 
-    # --- 6. Add certifications if missing ---
+    # - 6. Add certifications if missing -
     original_certs = sections.get('certifications', '')
     enhanced_certs = _enhance_certifications(original_certs, jd_keywords)
     if enhanced_certs['changed']:
         changes.append(enhanced_certs['change_description'])
 
-    # --- Assemble the full tailored resume ---
+    # - Assemble the full tailored resume -
     tailored_text = _assemble_resume(
         header=enhanced_header['text'],
         summary=enhanced_summary['text'],
@@ -129,9 +129,9 @@ def _group_by_category(missing: list) -> dict:
     return grouped
 
 
-# ---------------------------------------------------------------------------
+# -
 # Section enhancement functions
-# ---------------------------------------------------------------------------
+# -
 
 def _enhance_header(contact: dict, jd_title: str, resume_text: str) -> dict:
     """
@@ -459,9 +459,9 @@ def _enhance_certifications(original: str, jd_keywords: dict) -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
+# -
 # Resume assembly
-# ---------------------------------------------------------------------------
+# -
 
 def _assemble_resume(
     header: str,

@@ -10,9 +10,9 @@ import re
 from src.utils import clean_text, normalize_for_matching
 
 
-# ---------------------------------------------------------------------------
+# -
 # Section detection patterns
-# ---------------------------------------------------------------------------
+# -
 
 # Common JD section headers mapped to canonical names
 SECTION_PATTERNS = {

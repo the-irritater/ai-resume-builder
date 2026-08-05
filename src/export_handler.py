@@ -277,9 +277,9 @@ def generate_pdf(resume_text: str, candidate_name: str = "Candidate") -> bytes:
     return bytes(pdf.output())
 
 
-# ---------------------------------------------------------------------------
+# -
 # Premium PDF templates
-# ---------------------------------------------------------------------------
+# -
 
 # 11 templates: each is (display_name, theme_dict)
 TEMPLATES = {
@@ -348,7 +348,7 @@ def generate_premium_pdf(
     pdf.set_auto_page_break(auto=True, margin=15)
     pdf.set_margins(15, 10, 15)
 
-    # ---- Colored header block ----
+    # - Colored header block -
     pdf.set_fill_color(*hdr_rgb)
     pdf.rect(0, 0, 210, 38, style="F")
 
@@ -376,7 +376,7 @@ def generate_premium_pdf(
     pdf.set_y(42)
     pdf.ln(2)
 
-    # ---- Body ----
+    # - Body -
     header_done = {name_line, title_line, contact_line}
 
     for line in lines:

@@ -19,9 +19,9 @@ import re
 from src.utils import normalize_for_matching
 
 
-# ---------------------------------------------------------------------------
+# -
 # Weight configuration
-# ---------------------------------------------------------------------------
+# -
 
 DEFAULT_WEIGHTS = {
     'keyword_match':        0.30,
@@ -107,9 +107,9 @@ def calculate_ats_score(
     }
 
 
-# ---------------------------------------------------------------------------
+# -
 # Individual scoring functions (each returns 0.0 to 1.0)
-# ---------------------------------------------------------------------------
+# -
 
 def _score_keyword_match(match_results: dict) -> float:
     """
@@ -334,9 +334,9 @@ def _score_experience(parsed_resume: dict, jd_keywords: dict) -> float:
         return 0.3
 
 
-# ---------------------------------------------------------------------------
+# -
 # Grade and suggestions
-# ---------------------------------------------------------------------------
+# -
 
 def _get_grade(score: float) -> str:
     """Map a numeric score to a letter/word grade."""

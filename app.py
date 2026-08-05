@@ -41,7 +41,7 @@ from src.analytics import log_event, get_summary
 
 st.set_page_config(
     page_title="AI Career Toolkit | ATS Score + Career Tools",
-    page_icon="🚀",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
@@ -141,8 +141,8 @@ st.markdown("""
 .plan-price sup { font-size:1rem; vertical-align:top; margin-top:.4rem; }
 .plan-name  { font-size:.8rem; font-weight:600; text-transform:uppercase; color:#667eea; letter-spacing:.8px; margin-bottom:.5rem; }
 .plan-feature { font-size:.85rem; color:#555; padding:.2rem 0; }
-.plan-feature.yes::before { content:"✅ "; }
-.plan-feature.no::before  { content:"❌ "; }
+.plan-feature.yes::before { content:" "; }
+.plan-feature.no::before  { content:" "; }
 
 /* ── Tabs ── */
 .stTabs [data-baseweb="tab-list"] { gap:6px; }
@@ -170,7 +170,7 @@ st.markdown("""
 
 st.markdown("""
 <div class="main-header">
-    <h1>🚀 AI Career Toolkit</h1>
+    <h1> AI Career Toolkit</h1>
     <p>Resume · Cover Letter · Interview Prep · LinkedIn · ATS Score — all in one place</p>
 </div>
 """, unsafe_allow_html=True)
@@ -207,20 +207,20 @@ def show_upgrade_dialog():
                 <div style="font-size:.75rem;font-weight:700;text-transform:uppercase;color:#667eea;letter-spacing:.8px;margin:.4rem 0">{label}</div>
                 <div style="font-size:2rem;font-weight:800;color:#302b63">₹{price}</div>
                 <div style="font-size:.75rem;color:#999;margin-bottom:.8rem">{"one-time" if plan != PRO_DAY else "24-hour access"}</div>
-                {"".join(f'<div style="font-size:.8rem;color:#555;padding:.15rem 0">✅ {f}</div>' for f in feats)}
+                {"".join(f'<div style="font-size:.8rem;color:#555;padding:.15rem 0"> {f}</div>' for f in feats)}
             </div>
             """, unsafe_allow_html=True)
 
-    st.markdown("---")
-    st.markdown("#### 🔓 Activate a Plan")
+    st.markdown("-")
+    st.markdown("####  Activate a Plan")
 
     razorpay_ready = bool(os.getenv("RAZORPAY_KEY_ID"))
     if razorpay_ready:
-        st.info("💳 Razorpay is configured. Real payments enabled.")
+        st.info(" Razorpay is configured. Real payments enabled.")
         # TODO: Render Razorpay checkout JS here
         # See src/payment.py → create_razorpay_order() + verify_razorpay_payment()
     else:
-        st.caption("💡 Razorpay not configured yet — set RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET in .env to enable real payments.")
+        st.caption(" Razorpay not configured yet — set RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET in .env to enable real payments.")
 
     col_sel, col_btn = st.columns([2, 1])
     with col_sel:
@@ -231,14 +231,14 @@ def show_upgrade_dialog():
         )
     with col_btn:
         st.markdown("<br>", unsafe_allow_html=True)
-        if st.button("✅ Activate Plan", type="primary", use_container_width=True):
+        if st.button(" Activate Plan", type="primary", use_container_width=True):
             unlock_plan(chosen)
-            st.success(f"🎉 {PLAN_LABELS[chosen]} activated! Enjoy all premium features.")
+            st.success(f" {PLAN_LABELS[chosen]} activated! Enjoy all premium features.")
             st.rerun()
 
     if get_plan() != FREE:
-        st.markdown("---")
-        if st.button("⬇️ Downgrade to Free"):
+        st.markdown("-")
+        if st.button("⬇ Downgrade to Free"):
             from src.payment import downgrade_to_free
             downgrade_to_free()
             st.rerun()
@@ -262,15 +262,15 @@ with st.sidebar:
         if st.button("⭐ Upgrade Plan", use_container_width=True, type="primary"):
             show_upgrade_dialog()
     else:
-        if st.button("⚙️ Manage Plan", use_container_width=True):
+        if st.button(" Manage Plan", use_container_width=True):
             show_upgrade_dialog()
 
-    st.markdown("---")
-    st.markdown("## 📋 Inputs")
+    st.markdown("-")
+    st.markdown("##  Inputs")
 
     col_s1, col_s2 = st.columns(2)
     with col_s1:
-        if st.button("📄 Sample JD", use_container_width=True):
+        if st.button(" Sample JD", use_container_width=True):
             try:
                 jd_path = DATA_DIR / "sample_jds" / "data_analyst_techcorp.txt"
                 with open(jd_path) as f:
@@ -278,7 +278,7 @@ with st.sidebar:
             except Exception as e:
                 st.session_state['jd_input'] = f"Failed to load: {e}"
     with col_s2:
-        if st.button("📋 Sample CV", use_container_width=True):
+        if st.button(" Sample CV", use_container_width=True):
             try:
                 cv_path = DATA_DIR / "sample_resumes" / "sample_resume_moderate.txt"
                 with open(cv_path) as f:
@@ -286,15 +286,15 @@ with st.sidebar:
             except Exception as e:
                 st.session_state['resume_input'] = f"Failed to load: {e}"
 
-    st.markdown("---")
-    st.markdown("#### ⚙️ Settings")
+    st.markdown("-")
+    st.markdown("####  Settings")
     use_semantic = st.checkbox("Enable Semantic Matching", value=False,
         help="sentence-transformers for deeper matching — slower but more accurate")
     fuzzy_threshold = st.slider("Fuzzy Match Threshold", 60, 100, 80,
         help="Minimum similarity for fuzzy keyword matching")
 
-    st.markdown("---")
-    st.markdown("""#### 💡 Workflow
+    st.markdown("-")
+    st.markdown("""####  Workflow
 1. Paste **Job Description**
 2. Paste / upload **Resume**
 3. Click **Analyze**
@@ -307,8 +307,8 @@ with st.sidebar:
 # ─────────────────────────────────────────────
 
 tab_input, tab_analysis, tab_resume, tab_toolkit, tab_export, tab_analytics = st.tabs([
-    "📝 Input", "📊 Analysis", "✏️ Resume",
-    "🧰 Career Toolkit", "📥 Export", "📈 Analytics",
+    " Input", " Analysis", " Resume",
+    " Career Toolkit", " Export", " Analytics",
 ])
 
 
@@ -320,13 +320,13 @@ with tab_input:
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("### 📄 Job Description")
+        st.markdown("###  Job Description")
         jd_input = st.text_area("Paste the job description here", height=380,
             placeholder="Paste the full job description including responsibilities, requirements, and preferred qualifications...",
             key="jd_input")
 
     with col2:
-        st.markdown("### 📋 Your Resume")
+        st.markdown("###  Your Resume")
         uploaded_file = st.file_uploader("Upload resume (PDF, DOCX, or TXT)",
             type=["pdf","docx","txt"], key="file_upload")
         resume_input = st.text_area("Or paste your resume text", height=320,
@@ -338,19 +338,19 @@ with tab_input:
             if ext == 'pdf':
                 parsed = parse_resume(uploaded_file.getvalue(), input_type='pdf')
                 resume_input = parsed['cleaned']
-                st.success(f"✅ Parsed PDF: {uploaded_file.name}")
+                st.success(f" Parsed PDF: {uploaded_file.name}")
             elif ext == 'docx':
                 parsed = parse_resume(uploaded_file.getvalue(), input_type='docx')
                 resume_input = parsed['cleaned']
-                st.success(f"✅ Parsed DOCX: {uploaded_file.name}")
+                st.success(f" Parsed DOCX: {uploaded_file.name}")
             elif ext == 'txt':
                 resume_input = uploaded_file.getvalue().decode('utf-8')
-                st.success(f"✅ Loaded TXT: {uploaded_file.name}")
+                st.success(f" Loaded TXT: {uploaded_file.name}")
         except Exception as e:
             st.error(f"Error parsing file: {e}")
 
     st.markdown("")
-    analyze_clicked = st.button("🔍 Analyze & Optimize Resume", type="primary", use_container_width=True)
+    analyze_clicked = st.button(" Analyze & Optimize Resume", type="primary", use_container_width=True)
 
     if analyze_clicked:
         if not jd_input.strip():
@@ -394,7 +394,7 @@ with tab_input:
                     ats_before=ats_before['total_score'],
                     ats_after=ats_after['total_score'])
 
-            st.success("✅ Analysis complete! Explore the tabs above.")
+            st.success(" Analysis complete! Explore the tabs above.")
 
 
 # ══════════════════════════════════════════════
@@ -403,7 +403,7 @@ with tab_input:
 
 with tab_analysis:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Paste a job description and resume in **Input**, then click **Analyze**.")
+        st.info(" Paste a job description and resume in **Input**, then click **Analyze**.")
     else:
         ats_before    = st.session_state['ats_before']
         ats_after     = st.session_state['ats_after']
@@ -411,7 +411,7 @@ with tab_analysis:
         jd_keywords   = st.session_state['jd_keywords']
 
         # ── Score overview ──
-        st.markdown("### 📊 ATS Score Comparison")
+        st.markdown("###  ATS Score Comparison")
         c_before, c_imp, c_after = st.columns([2,1,2])
 
         with c_before:
@@ -444,7 +444,7 @@ with tab_analysis:
         st.markdown("")
 
         # ── Score breakdown ──
-        st.markdown("### 📈 Score Breakdown")
+        st.markdown("###  Score Breakdown")
         bd_b = ats_before['breakdown']; bd_a = ats_after['breakdown']
         factors = list(bd_b.keys())
         fig = go.Figure()
@@ -461,7 +461,7 @@ with tab_analysis:
         st.plotly_chart(fig, use_container_width=True)
 
         # ── Gauges ──
-        st.markdown("### 🎯 ATS Score Gauges")
+        st.markdown("###  ATS Score Gauges")
         g1, g2 = st.columns(2)
         for col, score, color, label in [(g1, bs, '#f5576c', 'BEFORE'), (g2, as_, '#4facfe', 'AFTER')]:
             with col:
@@ -479,22 +479,22 @@ with tab_analysis:
                 st.plotly_chart(gauge, use_container_width=True)
 
         # ── Keywords ──
-        st.markdown("### 🔑 Keyword Analysis")
+        st.markdown("###  Keyword Analysis")
         kc1, kc2, kc3 = st.columns(3)
         with kc1:
-            st.markdown("#### ✅ Matched")
+            st.markdown("####  Matched")
             matched = match_results.get('matched',[])
             if matched:
                 st.markdown(''.join(f'<span class="keyword-matched">{kw}</span>' for kw,*_ in matched), unsafe_allow_html=True)
             else: st.caption("No matches found")
         with kc2:
-            st.markdown("#### ⚠️ Partial")
+            st.markdown("####  Partial")
             partial = match_results.get('partial',[])
             if partial:
                 st.markdown(''.join(f'<span class="keyword-partial">{kw} ≈ {mt[:25]}</span>' for kw,_,mt,__ in partial), unsafe_allow_html=True)
             else: st.caption("No partial matches")
         with kc3:
-            st.markdown("#### ❌ Missing")
+            st.markdown("####  Missing")
             missing = match_results.get('missing',[])
             if missing:
                 st.markdown(''.join(f'<span class="keyword-missing">{kw}</span>' for kw,_ in missing), unsafe_allow_html=True)
@@ -503,7 +503,7 @@ with tab_analysis:
         # ── Category match rates ──
         cat_stats = match_results.get('by_category',{})
         if cat_stats:
-            st.markdown("### 📂 Match Rate by Category")
+            st.markdown("###  Match Rate by Category")
             cat_names  = [c.replace('_',' ').title() for c in cat_stats]
             cat_rates  = [cat_stats[c]['rate']*100 for c in cat_stats]
             cat_colors = ['#38ef7d' if r>=70 else '#f1c40f' if r>=50 else '#f5576c' for r in cat_rates]
@@ -517,7 +517,7 @@ with tab_analysis:
             st.plotly_chart(fig_cat, use_container_width=True)
 
         # ── Premium: detailed ATS explanation ──
-        st.markdown("### 💡 ATS Explanation")
+        st.markdown("###  ATS Explanation")
         if is_feature_unlocked("detailed_ats"):
             suggestions = ats_after.get('suggestions', [])
             if suggestions:
@@ -538,11 +538,11 @@ with tab_analysis:
                 "Missing leadership keywords" · "Too many passive verbs" · "Education section too short"</div>
             </div>
             """, unsafe_allow_html=True)
-            if st.button("🔓 Unlock Pro Resume — ₹99", key="unlock_ats"):
+            if st.button(" Unlock Pro Resume — ₹99", key="unlock_ats"):
                 show_upgrade_dialog()
 
         # JD keywords expander (free)
-        with st.expander("📋 All Extracted JD Keywords", expanded=False):
+        with st.expander(" All Extracted JD Keywords", expanded=False):
             for cat in ['technical_skills','soft_skills','tools_platforms','action_verbs']:
                 kws = jd_keywords.get(cat,[])
                 if kws: st.markdown(f"**{cat.replace('_',' ').title()}:** {', '.join(kws)}")
@@ -554,27 +554,27 @@ with tab_analysis:
 
 with tab_resume:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Run the analysis first.")
+        st.info(" Run the analysis first.")
     else:
         tailoring = st.session_state['tailoring_results']
-        st.markdown("### ✏️ Your Tailored Resume")
+        st.markdown("###  Your Tailored Resume")
 
         changes = tailoring.get('changes_made',[])
         if changes:
-            with st.expander(f"📝 Changes Applied ({len(changes)})", expanded=True):
+            with st.expander(f" Changes Applied ({len(changes)})", expanded=True):
                 for c in changes: st.markdown(f"- {c}")
 
         added = tailoring.get('keywords_added',[])
         if added:
-            with st.expander(f"🔑 Keywords Injected ({len(added)})", expanded=True):
+            with st.expander(f" Keywords Injected ({len(added)})", expanded=True):
                 st.markdown(''.join(f'<span class="keyword-matched">{kw}</span>' for kw in added), unsafe_allow_html=True)
 
-        st.markdown("---")
-        st.markdown("#### 📄 Optimized Resume Preview")
+        st.markdown("-")
+        st.markdown("####  Optimized Resume Preview")
         tailored_text = tailoring.get('tailored_text','')
         st.text_area("Tailored resume (editable)", value=tailored_text, height=480, key="tailored_preview")
 
-        with st.expander("🔍 Section-by-Section View", expanded=False):
+        with st.expander(" Section-by-Section View", expanded=False):
             for sec, content in tailoring.get('enhanced_sections',{}).items():
                 if content:
                     st.markdown(f"**{sec.upper()}**")
@@ -587,7 +587,7 @@ with tab_resume:
 
 with tab_toolkit:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Run the analysis first to unlock Career Toolkit features.")
+        st.info(" Run the analysis first to unlock Career Toolkit features.")
     else:
         parsed_jd     = st.session_state['parsed_jd']
         parsed_resume = st.session_state['parsed_resume']
@@ -596,12 +596,12 @@ with tab_toolkit:
         ats_after     = st.session_state['ats_after']
 
         tk_review, tk_cover, tk_interview, tk_linkedin = st.tabs([
-            "🤖 AI Review", "📝 Cover Letter", "🎤 Interview Prep", "💼 LinkedIn"
+            " AI Review", " Cover Letter", " Interview Prep", " LinkedIn"
         ])
 
         # ─── AI REVIEW ───────────────────────────
         with tk_review:
-            st.markdown("### 🤖 AI Resume Review — Report Card")
+            st.markdown("###  AI Resume Review — Report Card")
             if not is_feature_unlocked("ai_review"):
                 st.markdown("""
                 <div class="premium-lock">
@@ -612,7 +612,7 @@ with tab_toolkit:
                         <i>Not just a score — specific feedback and actionable tips for each area.</i>
                     </div>
                 </div>""", unsafe_allow_html=True)
-                if st.button("🔓 Unlock Pro Resume — ₹99", key="unlock_review"):
+                if st.button(" Unlock Pro Resume — ₹99", key="unlock_review"):
                     show_upgrade_dialog()
             else:
                 if st.session_state.get('ai_review') is None:
@@ -642,7 +642,7 @@ with tab_toolkit:
                 with ov2:
                     st.markdown(f"""
                     <div style="background:{ready_color}22;border:1.5px solid {ready_color}55;border-radius:12px;padding:1.2rem;text-align:center;margin:.5rem 0">
-                        <div style="font-size:1.4rem">{"✅" if review["ready_to_apply"] else "⚠️"}</div>
+                        <div style="font-size:1.4rem">{"" if review["ready_to_apply"] else ""}</div>
                         <div style="font-weight:700;color:{ready_color};font-size:1rem;margin:.3rem 0">{"Ready to Apply" if review["ready_to_apply"] else "Needs Work"}</div>
                         <div style="font-size:.88rem;color:#555">{review["summary"].split(".",1)[0]}</div>
                     </div>""", unsafe_allow_html=True)
@@ -650,14 +650,14 @@ with tab_toolkit:
                         st.markdown(f"> *{review['ai_narrative']}*")
                 with ov3:
                     if review['strengths']:
-                        st.markdown("**💪 Strengths**")
+                        st.markdown("** Strengths**")
                         for s in review['strengths']: st.markdown(f"- {s}")
                     if review['improvements']:
-                        st.markdown("**🔧 Improve**")
+                        st.markdown("** Improve**")
                         for i in review['improvements']: st.markdown(f"- {i}")
 
-                st.markdown("---")
-                st.markdown("#### 📋 Dimension Scores")
+                st.markdown("-")
+                st.markdown("####  Dimension Scores")
                 dim_cols = st.columns(3)
                 for i, (dim_name, dim) in enumerate(review['dimensions'].items()):
                     with dim_cols[i % 3]:
@@ -675,20 +675,20 @@ with tab_toolkit:
 
         # ─── COVER LETTER ────────────────────────
         with tk_cover:
-            st.markdown("### 📝 Cover Letter Generator")
+            st.markdown("###  Cover Letter Generator")
             if not is_feature_unlocked("cover_letter"):
                 st.markdown("""
                 <div class="premium-lock">
                     <div class="lock-icon">⭐</div>
                     <div class="lock-msg">Generate a <b>personalized cover letter</b> tailored to this exact job description — using your resume's language, skills, and role title.</div>
                 </div>""", unsafe_allow_html=True)
-                if st.button("🔓 Unlock Pro Resume — ₹99", key="unlock_cl"):
+                if st.button(" Unlock Pro Resume — ₹99", key="unlock_cl"):
                     show_upgrade_dialog()
             else:
                 tone = st.selectbox("Tone", ["professional","confident","creative"],
-                    format_func=lambda t: {"professional":"🤝 Professional","confident":"💪 Confident","creative":"🎨 Creative"}[t],
+                    format_func=lambda t: {"professional":" Professional","confident":" Confident","creative":" Creative"}[t],
                     key="cl_tone")
-                if st.button("✍️ Generate Cover Letter", type="primary") or st.session_state.get('cover_letter'):
+                if st.button(" Generate Cover Letter", type="primary") or st.session_state.get('cover_letter'):
                     if st.session_state.get('cover_letter') is None:
                         with st.spinner("Writing your cover letter..."):
                             cl = generate_cover_letter(parsed_resume, parsed_jd, jd_keywords, match_results, tone)
@@ -696,21 +696,21 @@ with tab_toolkit:
                             log_event("cover_letter", method=cl["method"])
                     cl = st.session_state['cover_letter']
                     if cl:
-                        st.success(f"✅ Generated using {cl['method'].upper()}")
-                        st.markdown(f"**📧 Subject line:** `{cl['subject_line']}`")
+                        st.success(f" Generated using {cl['method'].upper()}")
+                        st.markdown(f"** Subject line:** `{cl['subject_line']}`")
                         st.text_area("Cover Letter (editable)", value=cl['text'], height=450, key="cl_preview")
                         col_dl1, col_dl2 = st.columns(2)
                         with col_dl1:
-                            st.download_button("⬇️ Download as TXT", data=cl['text'],
+                            st.download_button("⬇ Download as TXT", data=cl['text'],
                                 file_name="cover_letter.txt", mime="text/plain", use_container_width=True)
                         with col_dl2:
-                            if st.button("🔄 Regenerate", use_container_width=True):
+                            if st.button(" Regenerate", use_container_width=True):
                                 st.session_state['cover_letter'] = None
                                 st.rerun()
 
         # ─── INTERVIEW PREP ──────────────────────
         with tk_interview:
-            st.markdown("### 🎤 Interview Preparation")
+            st.markdown("###  Interview Preparation")
             if not is_feature_unlocked("interview_prep"):
                 st.markdown("""
                 <div class="premium-lock">
@@ -718,10 +718,10 @@ with tab_toolkit:
                     <div class="lock-msg">Get <b>20 personalized interview questions</b> based on your resume + this JD:<br>
                     Behavioral · Technical · HR · Situational — each with STAR-format answer guides.</div>
                 </div>""", unsafe_allow_html=True)
-                if st.button("🔓 Unlock Day Pass — ₹149", key="unlock_interview"):
+                if st.button(" Unlock Day Pass — ₹149", key="unlock_interview"):
                     show_upgrade_dialog()
             else:
-                if st.button("🎯 Generate Interview Questions", type="primary") or st.session_state.get('interview_qs'):
+                if st.button(" Generate Interview Questions", type="primary") or st.session_state.get('interview_qs'):
                     if st.session_state.get('interview_qs') is None:
                         with st.spinner("Generating personalized questions..."):
                             qs = generate_interview_questions(parsed_resume, parsed_jd, jd_keywords, match_results)
@@ -729,27 +729,27 @@ with tab_toolkit:
                             log_event("interview_prep")
                     qs = st.session_state['interview_qs']
                     if qs:
-                        st.success(f"✅ {qs['total']} questions generated")
+                        st.success(f" {qs['total']} questions generated")
                         iq1, iq2 = st.columns(2)
                         with iq1:
-                            st.markdown("#### 🎭 Behavioral (STAR Format)")
+                            st.markdown("####  Behavioral (STAR Format)")
                             for i, q in enumerate(qs['behavioral'], 1):
                                 st.markdown(f"""
                                 <div class="interview-q">
                                     <b>Q{i}.</b> {q['question']}
-                                    <div class="star-hint">💡 {q['star_hint']}</div>
+                                    <div class="star-hint"> {q['star_hint']}</div>
                                 </div>""", unsafe_allow_html=True)
 
-                            st.markdown("#### 👔 HR Questions")
+                            st.markdown("####  HR Questions")
                             for i, q in enumerate(qs['hr'], 1):
                                 st.markdown(f'<div class="interview-q"><b>HR{i}.</b> {q}</div>', unsafe_allow_html=True)
 
                         with iq2:
-                            st.markdown("#### 💻 Technical Questions")
+                            st.markdown("####  Technical Questions")
                             for i, q in enumerate(qs['technical'], 1):
                                 st.markdown(f'<div class="interview-q"><b>T{i}.</b> {q}</div>', unsafe_allow_html=True)
 
-                            st.markdown("#### 🧩 Situational Questions")
+                            st.markdown("####  Situational Questions")
                             for i, q in enumerate(qs['situational'], 1):
                                 st.markdown(f'<div class="interview-q"><b>S{i}.</b> {q}</div>', unsafe_allow_html=True)
 
@@ -764,19 +764,19 @@ with tab_toolkit:
                         for i,q in enumerate(qs['hr'],1): all_qs.append(f"HR{i}. {q}")
                         all_qs.append("\nSITUATIONAL QUESTIONS\n" + "="*40)
                         for i,q in enumerate(qs['situational'],1): all_qs.append(f"S{i}. {q}")
-                        st.markdown("---")
+                        st.markdown("-")
                         col_dlq1, col_dlq2 = st.columns(2)
                         with col_dlq1:
-                            st.download_button("⬇️ Download Questions", data="\n\n".join(all_qs),
+                            st.download_button("⬇ Download Questions", data="\n\n".join(all_qs),
                                 file_name="interview_questions.txt", mime="text/plain", use_container_width=True)
                         with col_dlq2:
-                            if st.button("🔄 Regenerate", use_container_width=True, key="regen_qs"):
+                            if st.button(" Regenerate", use_container_width=True, key="regen_qs"):
                                 st.session_state['interview_qs'] = None
                                 st.rerun()
 
         # ─── LINKEDIN ────────────────────────────
         with tk_linkedin:
-            st.markdown("### 💼 LinkedIn Profile Optimizer")
+            st.markdown("###  LinkedIn Profile Optimizer")
             if not is_feature_unlocked("linkedin_optimizer"):
                 st.markdown("""
                 <div class="premium-lock">
@@ -784,10 +784,10 @@ with tab_toolkit:
                     <div class="lock-msg">Generate an optimized <b>LinkedIn Headline, About section, Top 10 Skills,</b> and experience tips based on your resume and target role.<br><br>
                     <i>Recruiters search LinkedIn more than resumes. Make your profile work for you.</i></div>
                 </div>""", unsafe_allow_html=True)
-                if st.button("🔓 Unlock Day Pass — ₹149", key="unlock_li"):
+                if st.button(" Unlock Day Pass — ₹149", key="unlock_li"):
                     show_upgrade_dialog()
             else:
-                if st.button("⚡ Optimize LinkedIn Profile", type="primary") or st.session_state.get('linkedin_data'):
+                if st.button(" Optimize LinkedIn Profile", type="primary") or st.session_state.get('linkedin_data'):
                     if st.session_state.get('linkedin_data') is None:
                         with st.spinner("Optimizing your LinkedIn profile..."):
                             li = optimize_linkedin(parsed_resume, parsed_jd, jd_keywords, match_results)
@@ -797,25 +797,25 @@ with tab_toolkit:
                     if li:
                         li1, li2 = st.columns([3,2])
                         with li1:
-                            st.markdown("#### 🏷️ Optimized Headline")
+                            st.markdown("####  Optimized Headline")
                             st.markdown(f'<div class="linkedin-box"><b>{li["headline"]}</b><br><span style="font-size:.8rem;color:#888">{len(li["headline"])}/120 characters</span></div>', unsafe_allow_html=True)
 
-                            st.markdown("#### 📖 About Section")
+                            st.markdown("####  About Section")
                             st.text_area("Copy this to your LinkedIn About:", value=li["about"], height=280, key="li_about")
 
-                            st.markdown("#### 🎯 Open to Work Settings")
-                            st.info(f"💼 Suggested job titles: **{li['open_to_work']}**")
+                            st.markdown("####  Open to Work Settings")
+                            st.info(f" Suggested job titles: **{li['open_to_work']}**")
 
                         with li2:
-                            st.markdown("#### 🏆 Top 10 Skills to Add")
+                            st.markdown("####  Top 10 Skills to Add")
                             for skill in li['skills']:
                                 st.markdown(f'<span class="keyword-matched">{skill}</span>', unsafe_allow_html=True)
 
-                            st.markdown("#### ✏️ Experience Tips")
+                            st.markdown("####  Experience Tips")
                             for tip in li['experience_tips']:
                                 st.markdown(f'<div class="suggestion-item">{tip}</div>', unsafe_allow_html=True)
 
-                        if st.button("🔄 Regenerate", key="regen_li"):
+                        if st.button(" Regenerate", key="regen_li"):
                             st.session_state['linkedin_data'] = None
                             st.rerun()
 
@@ -826,24 +826,24 @@ with tab_toolkit:
 
 with tab_export:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Run the analysis first.")
+        st.info(" Run the analysis first.")
     else:
         tailoring    = st.session_state['tailoring_results']
         tailored_txt = tailoring.get('tailored_text','')
         contact      = st.session_state['parsed_resume'].get('contact_info',{})
         name         = contact.get('name','Candidate')
 
-        st.markdown("### 📥 Download Your Optimized Resume")
+        st.markdown("###  Download Your Optimized Resume")
 
         # ── Free: DOCX ──
         col_d1, col_d2, col_d3 = st.columns(3)
 
         with col_d1:
-            st.markdown("#### 📝 DOCX — Free")
+            st.markdown("####  DOCX — Free")
             st.caption("ATS-safe, editable in Word / Google Docs")
             try:
                 docx_bytes = generate_docx(tailored_txt, name)
-                st.download_button("⬇️ Download DOCX", data=docx_bytes,
+                st.download_button("⬇ Download DOCX", data=docx_bytes,
                     file_name="tailored_resume.docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                     use_container_width=True)
@@ -854,30 +854,30 @@ with tab_export:
                 st.warning(f"DOCX requires python-docx: {e}")
 
         with col_d2:
-            st.markdown("#### 📄 Basic PDF — Free")
+            st.markdown("####  Basic PDF — Free")
             st.caption("Clean, submission-ready")
             try:
                 pdf_bytes = generate_pdf(tailored_txt, name)
-                st.download_button("⬇️ Download PDF", data=pdf_bytes,
+                st.download_button("⬇ Download PDF", data=pdf_bytes,
                     file_name="tailored_resume.pdf", mime="application/pdf",
                     use_container_width=True)
             except ImportError as e:
                 st.warning(f"PDF requires fpdf2: {e}")
 
         with col_d3:
-            st.markdown("#### 📊 Analysis Report — Free")
+            st.markdown("####  Analysis Report — Free")
             st.caption("Detailed ATS breakdown")
             report = generate_analysis_report(
                 st.session_state['ats_before'], st.session_state['ats_after'],
                 st.session_state['match_results'], tailoring)
-            st.download_button("⬇️ Download Report", data=report,
+            st.download_button("⬇ Download Report", data=report,
                 file_name="ats_analysis_report.txt", mime="text/plain",
                 use_container_width=True)
 
-        st.markdown("---")
+        st.markdown("-")
 
         # ── Premium: Templates ──
-        st.markdown("### 🎨 Premium PDF Templates")
+        st.markdown("###  Premium PDF Templates")
         if not is_feature_unlocked("templates"):
             st.markdown("""
             <div class="premium-lock">
@@ -885,7 +885,7 @@ with tab_export:
                 <div class="lock-msg">Unlock <b>11 professionally designed templates</b>:<br>
                 Classic · Modern Teal · Executive Navy · Minimal · Technical · Data Scientist · Consultant · MBA · Creative · Academic · Student</div>
             </div>""", unsafe_allow_html=True)
-            if st.button("🔓 Unlock Pro Resume — ₹99", key="unlock_templates"):
+            if st.button(" Unlock Pro Resume — ₹99", key="unlock_templates"):
                 show_upgrade_dialog()
         else:
             template_names = get_template_names()
@@ -909,7 +909,7 @@ with tab_export:
             try:
                 premium_pdf = generate_premium_pdf(tailored_txt, name, chosen_tmpl)
                 st.download_button(
-                    f"⬇️ Download Premium PDF ({template_names.get(chosen_tmpl, chosen_tmpl)})",
+                    f"⬇ Download Premium PDF ({template_names.get(chosen_tmpl, chosen_tmpl)})",
                     data=premium_pdf,
                     file_name=f"resume_{chosen_tmpl}.pdf",
                     mime="application/pdf",
@@ -921,8 +921,8 @@ with tab_export:
                 st.error(f"Template generation error: {e}")
 
         # Report preview
-        st.markdown("---")
-        with st.expander("📊 Report Preview", expanded=False):
+        st.markdown("-")
+        with st.expander(" Report Preview", expanded=False):
             st.code(report, language=None)
 
 
@@ -932,7 +932,7 @@ with tab_export:
 
 with tab_analytics:
     if not is_feature_unlocked("analytics"):
-        st.markdown("### 📈 Usage Analytics")
+        st.markdown("###  Usage Analytics")
         st.markdown("""
         <div class="premium-lock">
             <div class="lock-icon">⭐</div>
@@ -941,37 +941,37 @@ with tab_analytics:
                 Resumes analyzed · Average ATS improvement · Features used · Templates popular · Downloads
             </div>
         </div>""", unsafe_allow_html=True)
-        if st.button("🔓 Unlock Lifetime — ₹499", key="unlock_analytics"):
+        if st.button(" Unlock Lifetime — ₹499", key="unlock_analytics"):
             show_upgrade_dialog()
 
         # Still show basic stats visible to all
-        st.markdown("---")
-        st.markdown("### 📊 Session Stats")
+        st.markdown("-")
+        st.markdown("###  Session Stats")
         s = get_summary()
         col_s1, col_s2, col_s3, col_s4 = st.columns(4)
         metrics = [
-            ("📄 Resumes Analyzed", s["resumes_analyzed"]),
-            ("📈 Avg ATS Improvement", f"+{s['avg_improvement']:.1f}"),
-            ("📝 Cover Letters", s["cover_letters"]),
-            ("⬇️ Downloads", s["downloads"]),
+            (" Resumes Analyzed", s["resumes_analyzed"]),
+            (" Avg ATS Improvement", f"+{s['avg_improvement']:.1f}"),
+            (" Cover Letters", s["cover_letters"]),
+            ("⬇ Downloads", s["downloads"]),
         ]
         for col, (label, val) in zip([col_s1,col_s2,col_s3,col_s4], metrics):
             with col: st.metric(label, val)
     else:
-        st.markdown("### 📈 Analytics Dashboard")
+        st.markdown("###  Analytics Dashboard")
         s = get_summary()
 
         cols_m = st.columns(4)
         metrics = [
-            ("📄 Resumes Analyzed", s["resumes_analyzed"], None),
-            ("📈 Avg Improvement",  f"+{s['avg_improvement']:.1f} pts", None),
-            ("📝 Cover Letters",    s["cover_letters"], None),
-            ("⬇️ Downloads",        s["downloads"], None),
+            (" Resumes Analyzed", s["resumes_analyzed"], None),
+            (" Avg Improvement",  f"+{s['avg_improvement']:.1f} pts", None),
+            (" Cover Letters",    s["cover_letters"], None),
+            ("⬇ Downloads",        s["downloads"], None),
         ]
         for col, (label, val, delta) in zip(cols_m, metrics):
             with col: st.metric(label, val, delta)
 
-        st.markdown("---")
+        st.markdown("-")
         ac1, ac2 = st.columns(2)
 
         with ac1:
@@ -1006,7 +1006,7 @@ with tab_analytics:
             else:
                 st.info("Download some resumes to see template stats.")
 
-        st.markdown("---")
+        st.markdown("-")
         st.markdown("#### Feature Usage")
         feat_data = {
             "AI Reviews": s["reviews_generated"],
@@ -1029,7 +1029,7 @@ with tab_analytics:
 # Footer
 # ─────────────────────────────────────────────
 
-st.markdown("---")
+st.markdown("-")
 st.markdown(
     "<div style='text-align:center;color:#999;font-size:.78rem;padding:.8rem'>"
     "AI Career Toolkit · Resume · Cover Letter · Interview Prep · LinkedIn · ATS Score · "

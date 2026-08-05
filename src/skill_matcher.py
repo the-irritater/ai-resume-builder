@@ -146,7 +146,7 @@ def _match_single_keyword(
     """
     kw_lower = keyword.lower().strip()
 
-    # --- Exact match ---
+    # - Exact match -
     # Use word boundaries for short keywords to prevent false positives
     if len(kw_lower) <= 3:
         pattern = r'\b' + re.escape(kw_lower) + r'\b'
@@ -156,7 +156,7 @@ def _match_single_keyword(
         if kw_lower in text_lower:
             return {'type': 'exact', 'matched_to': kw_lower, 'score': 100}
 
-    # --- Fuzzy match ---
+    # - Fuzzy match -
     try:
         from rapidfuzz import fuzz
 
@@ -253,9 +253,9 @@ def _get_verb_forms(verb: str) -> list[str]:
     return forms
 
 
-# ---------------------------------------------------------------------------
+# -
 # Semantic matching (optional, requires sentence-transformers)
-# ---------------------------------------------------------------------------
+# -
 
 def _semantic_match(
     keywords: list[str],

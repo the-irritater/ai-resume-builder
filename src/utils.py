@@ -12,9 +12,9 @@ import os
 from pathlib import Path
 
 
-# ---------------------------------------------------------------------------
+# -
 # Path helpers
-# ---------------------------------------------------------------------------
+# -
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = PROJECT_ROOT / "data"
@@ -27,9 +27,9 @@ def get_project_root() -> Path:
     return PROJECT_ROOT
 
 
-# ---------------------------------------------------------------------------
+# -
 # Text cleaning
-# ---------------------------------------------------------------------------
+# -
 
 def clean_text(text: str) -> str:
     """
@@ -109,9 +109,9 @@ def extract_sentences(text: str) -> list[str]:
     return [s.strip() for s in sentences if s.strip() and len(s.strip()) > 10]
 
 
-# ---------------------------------------------------------------------------
+# -
 # Skill dictionary loading
-# ---------------------------------------------------------------------------
+# -
 
 def load_skill_dictionary(filename: str) -> dict:
     """
@@ -172,9 +172,9 @@ def load_all_dictionaries() -> dict[str, set[str]]:
     return result
 
 
-# ---------------------------------------------------------------------------
+# -
 # Experience parsing helpers
-# ---------------------------------------------------------------------------
+# -
 
 def extract_years_experience(text: str) -> list[dict]:
     """

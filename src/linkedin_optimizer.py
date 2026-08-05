@@ -99,7 +99,7 @@ What motivates me: the intersection of data and human decision-making. The best 
 
 I'm currently open to {role} opportunities in fast-moving environments where data is central to the product. Let's connect if you're solving interesting problems at scale.
 
-📩 Feel free to reach out — I respond within 24 hours."""
+ Feel free to reach out — I respond within 24 hours."""
 
     linkedin_skills = list(dict.fromkeys(tech_skills[:6] + [s.title() for s in soft_skills[:4]]))[:10]
     if not linkedin_skills:

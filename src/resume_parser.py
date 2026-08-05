@@ -13,9 +13,9 @@ from pathlib import Path
 from src.utils import clean_text
 
 
-# ---------------------------------------------------------------------------
+# -
 # Resume section header patterns
-# ---------------------------------------------------------------------------
+# -
 
 RESUME_SECTION_PATTERNS = {
     'summary': r'(?:summary|profile|objective|about\s+me|professional\s+summary|career\s+(?:summary|objective|profile))',

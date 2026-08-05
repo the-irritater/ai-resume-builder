@@ -37,9 +37,9 @@ def generate_ai_review(
     return result
 
 
-# ---------------------------------------------------------------------------
+# -
 # Local rule-based scoring
-# ---------------------------------------------------------------------------
+# -
 
 def _local_review(parsed_resume, ats_score, match_results, jd_keywords) -> dict:
     sections = parsed_resume.get("sections", {})
@@ -49,7 +49,7 @@ def _local_review(parsed_resume, ats_score, match_results, jd_keywords) -> dict:
     missing = match_results.get("missing", [])
     ats_total = ats_score.get("total_score", 0)
 
-    # --- 6 dimensions ---
+    # - 6 dimensions -
     ats_dim = _score_dim(
         ats_total, "ATS Compatibility",
         high="Your resume passes ATS filters well. Most systems will parse it correctly.",
@@ -162,9 +162,9 @@ def _local_review(parsed_resume, ats_score, match_results, jd_keywords) -> dict:
 
     ready = overall >= 70
     summary = (
-        "✅ Ready to apply. Meets most ATS and recruiter benchmarks."
+        " Ready to apply. Meets most ATS and recruiter benchmarks."
         if ready else
-        "⚠️ Needs work before applying. Focus on the red-flagged dimensions first."
+        " Needs work before applying. Focus on the red-flagged dimensions first."
     )
 
     return {

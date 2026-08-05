@@ -92,9 +92,9 @@ def _empty_result() -> dict:
     }
 
 
-# ---------------------------------------------------------------------------
+# -
 # Method 1: Dictionary-based matching
-# ---------------------------------------------------------------------------
+# -
 
 def _extract_by_dictionary(text: str, dictionaries: dict) -> dict:
     """
@@ -126,9 +126,9 @@ def _extract_by_dictionary(text: str, dictionaries: dict) -> dict:
     return result
 
 
-# ---------------------------------------------------------------------------
+# -
 # Method 2: N-gram frequency analysis
-# ---------------------------------------------------------------------------
+# -
 
 def _extract_by_ngrams(text: str, top_n: int = 30) -> list[str]:
     """
@@ -197,9 +197,9 @@ def _extract_by_ngrams(text: str, top_n: int = 30) -> list[str]:
     return all_terms[:top_n]
 
 
-# ---------------------------------------------------------------------------
+# -
 # Method 3: Noun phrase extraction (spaCy)
-# ---------------------------------------------------------------------------
+# -
 
 def _extract_noun_phrases(text: str) -> list[str]:
     """
@@ -271,9 +271,9 @@ def _extract_noun_phrases_regex(text: str) -> list[str]:
     return sorted(all_phrases)
 
 
-# ---------------------------------------------------------------------------
+# -
 # Combine results
-# ---------------------------------------------------------------------------
+# -
 
 def _combine_results(
     dict_keywords: dict,

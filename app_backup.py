@@ -25,21 +25,21 @@ from src.export_handler import generate_docx, generate_pdf, generate_analysis_re
 from src.utils import DATA_DIR
 
 
-# ---------------------------------------------------------------------------
+# -
 # Page configuration
-# ---------------------------------------------------------------------------
+# -
 
 st.set_page_config(
     page_title="AI Resume Builder | ATS Score Optimizer",
-    page_icon="🎯",
+    page_icon="",
     layout="wide",
     initial_sidebar_state="expanded",
 )
 
 
-# ---------------------------------------------------------------------------
+# -
 # Custom CSS for premium look
-# ---------------------------------------------------------------------------
+# -
 
 st.markdown("""
 <style>
@@ -239,24 +239,24 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------------------
+# -
 # Header
-# ---------------------------------------------------------------------------
+# -
 
 st.markdown("""
 <div class="main-header">
-    <h1>🎯 AI Resume Builder</h1>
+    <h1> AI Resume Builder</h1>
     <p>Tailored to Job Descriptions with ATS Score Estimation</p>
 </div>
 """, unsafe_allow_html=True)
 
 
-# ---------------------------------------------------------------------------
+# -
 # Sidebar — Input section
-# ---------------------------------------------------------------------------
+# -
 
 with st.sidebar:
-    st.markdown("## 📋 Inputs")
+    st.markdown("##  Inputs")
 
     # Load sample data buttons
     st.markdown("#### Quick Start — Load Samples")
@@ -266,7 +266,7 @@ with st.sidebar:
     sample_resume_text = ""
 
     with col_s1:
-        if st.button("📄 Sample JD", use_container_width=True):
+        if st.button(" Sample JD", use_container_width=True):
             try:
                 jd_path = DATA_DIR / "sample_jds" / "data_analyst_techcorp.txt"
                 with open(jd_path, "r") as f:
@@ -275,7 +275,7 @@ with st.sidebar:
                 st.session_state['jd_input'] = f"Failed to load: {str(e)}"
 
     with col_s2:
-        if st.button("📋 Sample Resume", use_container_width=True):
+        if st.button(" Sample Resume", use_container_width=True):
             try:
                 cv_path = DATA_DIR / "sample_resumes" / "sample_resume_moderate.txt"
                 with open(cv_path, "r") as f:
@@ -283,10 +283,10 @@ with st.sidebar:
             except Exception as e:
                 st.session_state['resume_input'] = f"Failed to load: {str(e)}"
 
-    st.markdown("---")
+    st.markdown("-")
 
     # Settings
-    st.markdown("#### ⚙️ Settings")
+    st.markdown("####  Settings")
     use_semantic = st.checkbox(
         "Enable Semantic Matching",
         value=False,
@@ -298,9 +298,9 @@ with st.sidebar:
         help="Minimum similarity score for fuzzy keyword matching (higher = stricter)"
     )
 
-    st.markdown("---")
+    st.markdown("-")
     st.markdown(
-        "#### 💡 How it works\n"
+        "####  How it works\n"
         "1. Paste a **Job Description**\n"
         "2. Paste your **Resume** or upload a file\n"
         "3. Click **Analyze**\n"
@@ -309,19 +309,19 @@ with st.sidebar:
     )
 
 
-# ---------------------------------------------------------------------------
+# -
 # Main content — Input tabs
-# ---------------------------------------------------------------------------
+# -
 
 input_tab, results_tab, tailored_tab, export_tab = st.tabs([
-    "📝 Input", "📊 Analysis", "✏️ Tailored Resume", "📥 Export"
+    " Input", " Analysis", " Tailored Resume", " Export"
 ])
 
 with input_tab:
     col1, col2 = st.columns(2)
 
     with col1:
-        st.markdown("### 📄 Job Description")
+        st.markdown("###  Job Description")
         jd_input = st.text_area(
             "Paste the job description here",
             height=400,
@@ -330,7 +330,7 @@ with input_tab:
         )
 
     with col2:
-        st.markdown("### 📋 Your Resume")
+        st.markdown("###  Your Resume")
 
         # File upload option
         uploaded_file = st.file_uploader(
@@ -353,21 +353,21 @@ with input_tab:
             if file_ext == 'pdf':
                 parsed = parse_resume(uploaded_file.getvalue(), input_type='pdf')
                 resume_input = parsed['cleaned']
-                st.success(f"✅ Parsed PDF: {uploaded_file.name}")
+                st.success(f" Parsed PDF: {uploaded_file.name}")
             elif file_ext == 'docx':
                 parsed = parse_resume(uploaded_file.getvalue(), input_type='docx')
                 resume_input = parsed['cleaned']
-                st.success(f"✅ Parsed DOCX: {uploaded_file.name}")
+                st.success(f" Parsed DOCX: {uploaded_file.name}")
             elif file_ext == 'txt':
                 resume_input = uploaded_file.getvalue().decode('utf-8')
-                st.success(f"✅ Loaded TXT: {uploaded_file.name}")
+                st.success(f" Loaded TXT: {uploaded_file.name}")
         except Exception as e:
             st.error(f"Error parsing file: {str(e)}")
 
     # Analyze button
     st.markdown("")
     analyze_clicked = st.button(
-        "🔍 Analyze & Optimize Resume",
+        " Analyze & Optimize Resume",
         type="primary",
         use_container_width=True,
     )
@@ -379,7 +379,7 @@ with input_tab:
             st.error("Please paste your resume or upload a file.")
         else:
             with st.spinner("Analyzing your resume against the job description..."):
-                # --- Run the full pipeline ---
+                # - Run the full pipeline -
 
                 # Step 1: Parse JD
                 parsed_jd = parse_jd(jd_input)
@@ -433,24 +433,24 @@ with input_tab:
                 st.session_state['tailoring_results'] = tailoring_results
                 st.session_state['match_results_after'] = match_results_after
 
-            st.success("✅ Analysis complete! Check the **Analysis** and **Tailored Resume** tabs.")
+            st.success(" Analysis complete! Check the **Analysis** and **Tailored Resume** tabs.")
 
 
-# ---------------------------------------------------------------------------
+# -
 # Results tab
-# ---------------------------------------------------------------------------
+# -
 
 with results_tab:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Paste a job description and resume in the **Input** tab, then click **Analyze**.")
+        st.info(" Paste a job description and resume in the **Input** tab, then click **Analyze**.")
     else:
         ats_before = st.session_state['ats_before']
         ats_after = st.session_state['ats_after']
         match_results = st.session_state['match_results']
         jd_keywords = st.session_state['jd_keywords']
 
-        # --- Score overview ---
-        st.markdown("### 📊 ATS Score Comparison")
+        # - Score overview -
+        st.markdown("###  ATS Score Comparison")
 
         col_before, col_imp, col_after = st.columns([2, 1, 2])
 
@@ -486,8 +486,8 @@ with results_tab:
 
         st.markdown("")
 
-        # --- Score breakdown chart ---
-        st.markdown("### 📈 Score Breakdown")
+        # - Score breakdown chart -
+        st.markdown("###  Score Breakdown")
 
         before_bd = ats_before['breakdown']
         after_bd = ats_after['breakdown']
@@ -534,8 +534,8 @@ with results_tab:
         )
         st.plotly_chart(fig_bar, use_container_width=True)
 
-        # --- Gauge charts ---
-        st.markdown("### 🎯 ATS Score Gauges")
+        # - Gauge charts -
+        st.markdown("###  ATS Score Gauges")
         col_g1, col_g2 = st.columns(2)
 
         with col_g1:
@@ -596,13 +596,13 @@ with results_tab:
             )
             st.plotly_chart(fig_gauge_after, use_container_width=True)
 
-        # --- Keywords section ---
-        st.markdown("### 🔑 Keyword Analysis")
+        # - Keywords section -
+        st.markdown("###  Keyword Analysis")
 
         kw_col1, kw_col2, kw_col3 = st.columns(3)
 
         with kw_col1:
-            st.markdown("#### ✅ Matched Keywords")
+            st.markdown("####  Matched Keywords")
             matched_kws = match_results.get('matched', [])
             if matched_kws:
                 kw_html = ''.join(
@@ -614,7 +614,7 @@ with results_tab:
                 st.caption("No exact matches found")
 
         with kw_col2:
-            st.markdown("#### ⚠️ Partial Matches")
+            st.markdown("####  Partial Matches")
             partial_kws = match_results.get('partial', [])
             if partial_kws:
                 kw_html = ''.join(
@@ -626,7 +626,7 @@ with results_tab:
                 st.caption("No partial matches")
 
         with kw_col3:
-            st.markdown("#### ❌ Missing Keywords")
+            st.markdown("####  Missing Keywords")
             missing_kws = match_results.get('missing', [])
             if missing_kws:
                 kw_html = ''.join(
@@ -637,8 +637,8 @@ with results_tab:
             else:
                 st.caption("Great — no missing keywords!")
 
-        # --- Category match rates ---
-        st.markdown("### 📂 Match Rate by Category")
+        # - Category match rates -
+        st.markdown("###  Match Rate by Category")
 
         cat_stats = match_results.get('by_category', {})
         if cat_stats:
@@ -666,8 +666,8 @@ with results_tab:
             )
             st.plotly_chart(fig_cat, use_container_width=True)
 
-        # --- Extracted JD Keywords ---
-        with st.expander("📋 All Extracted JD Keywords", expanded=False):
+        # - Extracted JD Keywords -
+        with st.expander(" All Extracted JD Keywords", expanded=False):
             for category in ['technical_skills', 'soft_skills', 'tools_platforms', 'action_verbs']:
                 kws = jd_keywords.get(category, [])
                 if kws:
@@ -683,8 +683,8 @@ with results_tab:
                 exp_strs = [e['text'] if isinstance(e, dict) else str(e) for e in exp]
                 st.markdown(f"**Experience:** {', '.join(exp_strs)}")
 
-        # --- Suggestions ---
-        st.markdown("### 💡 Improvement Suggestions")
+        # - Suggestions -
+        st.markdown("###  Improvement Suggestions")
         suggestions = ats_after.get('suggestions', [])
         if suggestions:
             for sug in suggestions:
@@ -696,28 +696,28 @@ with results_tab:
             st.success("Your resume is well-optimized for this JD!")
 
 
-# ---------------------------------------------------------------------------
+# -
 # Tailored Resume tab
-# ---------------------------------------------------------------------------
+# -
 
 with tailored_tab:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Run the analysis first from the **Input** tab.")
+        st.info(" Run the analysis first from the **Input** tab.")
     else:
         tailoring_results = st.session_state['tailoring_results']
 
-        st.markdown("### ✏️ Your Tailored Resume")
+        st.markdown("###  Your Tailored Resume")
 
         # Show changes made
         changes = tailoring_results.get('changes_made', [])
         if changes:
-            with st.expander(f"📝 Changes Applied ({len(changes)})", expanded=True):
+            with st.expander(f" Changes Applied ({len(changes)})", expanded=True):
                 for change in changes:
                     st.markdown(f"- {change}")
 
         keywords_added = tailoring_results.get('keywords_added', [])
         if keywords_added:
-            with st.expander(f"🔑 Keywords Added ({len(keywords_added)})", expanded=True):
+            with st.expander(f" Keywords Added ({len(keywords_added)})", expanded=True):
                 kw_html = ''.join(
                     f'<span class="keyword-matched">{kw}</span>'
                     for kw in keywords_added
@@ -725,8 +725,8 @@ with tailored_tab:
                 st.markdown(kw_html, unsafe_allow_html=True)
 
         # Show tailored resume
-        st.markdown("---")
-        st.markdown("#### 📄 Optimized Resume Preview")
+        st.markdown("-")
+        st.markdown("####  Optimized Resume Preview")
 
         tailored_text = tailoring_results.get('tailored_text', '')
         st.text_area(
@@ -737,7 +737,7 @@ with tailored_tab:
         )
 
         # Section-by-section view
-        with st.expander("🔍 Section-by-Section View", expanded=False):
+        with st.expander(" Section-by-Section View", expanded=False):
             enhanced_sections = tailoring_results.get('enhanced_sections', {})
             for section_name, content in enhanced_sections.items():
                 if content:
@@ -746,13 +746,13 @@ with tailored_tab:
                     st.markdown("")
 
 
-# ---------------------------------------------------------------------------
+# -
 # Export tab
-# ---------------------------------------------------------------------------
+# -
 
 with export_tab:
     if not st.session_state.get('analysis_complete'):
-        st.info("👆 Run the analysis first from the **Input** tab.")
+        st.info(" Run the analysis first from the **Input** tab.")
     else:
         tailoring_results = st.session_state['tailoring_results']
         tailored_text = tailoring_results.get('tailored_text', '')
@@ -760,17 +760,17 @@ with export_tab:
         contact = parsed_resume.get('contact_info', {})
         name = contact.get('name', 'Candidate')
 
-        st.markdown("### 📥 Download Your Optimized Resume")
+        st.markdown("###  Download Your Optimized Resume")
 
         col_d1, col_d2, col_d3 = st.columns(3)
 
         with col_d1:
-            st.markdown("#### 📝 DOCX Format")
+            st.markdown("####  DOCX Format")
             st.caption("Best for further editing in Word/Google Docs")
             try:
                 docx_bytes = generate_docx(tailored_text, name)
                 st.download_button(
-                    label="⬇️ Download DOCX",
+                    label="⬇ Download DOCX",
                     data=docx_bytes,
                     file_name="tailored_resume.docx",
                     mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -780,12 +780,12 @@ with export_tab:
                 st.warning(f"DOCX export requires python-docx: {e}")
 
         with col_d2:
-            st.markdown("#### 📄 PDF Format")
+            st.markdown("####  PDF Format")
             st.caption("Best for submitting applications")
             try:
                 pdf_bytes = generate_pdf(tailored_text, name)
                 st.download_button(
-                    label="⬇️ Download PDF",
+                    label="⬇ Download PDF",
                     data=pdf_bytes,
                     file_name="tailored_resume.pdf",
                     mime="application/pdf",
@@ -795,7 +795,7 @@ with export_tab:
                 st.warning(f"PDF export requires fpdf2: {e}")
 
         with col_d3:
-            st.markdown("#### 📊 Analysis Report")
+            st.markdown("####  Analysis Report")
             st.caption("Detailed ATS score breakdown")
 
             ats_before = st.session_state['ats_before']
@@ -806,7 +806,7 @@ with export_tab:
                 ats_before, ats_after, match_results, tailoring_results
             )
             st.download_button(
-                label="⬇️ Download Report",
+                label="⬇ Download Report",
                 data=report,
                 file_name="ats_analysis_report.txt",
                 mime="text/plain",
@@ -814,16 +814,16 @@ with export_tab:
             )
 
         # Show report preview
-        st.markdown("---")
-        with st.expander("📊 Report Preview", expanded=False):
+        st.markdown("-")
+        with st.expander(" Report Preview", expanded=False):
             st.code(report, language=None)
 
 
-# ---------------------------------------------------------------------------
+# -
 # Footer
-# ---------------------------------------------------------------------------
+# -
 
-st.markdown("---")
+st.markdown("-")
 st.markdown(
     "<div style='text-align: center; color: #999; font-size: 0.8rem; padding: 1rem;'>"
     "AI Resume Builder | Built with Python, Streamlit, and NLP | "

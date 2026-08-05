@@ -21,9 +21,9 @@ import streamlit as st
 from datetime import datetime, timedelta
 from typing import Optional
 
-# ---------------------------------------------------------------------------
+# -
 # Plan constants
-# ---------------------------------------------------------------------------
+# -
 
 FREE = "free"
 PRO_RESUME = "pro_resume"
@@ -48,16 +48,16 @@ PLAN_LABELS = {
 }
 
 PLAN_EMOJI = {
-    FREE: "⚪",
-    PRO_RESUME: "🥈",
-    PRO_DAY: "🥇",
-    LIFETIME: "💎",
-    CAREER_PACK: "🚀",
+    FREE: "",
+    PRO_RESUME: "",
+    PRO_DAY: "",
+    LIFETIME: "",
+    CAREER_PACK: "",
 }
 
-# ---------------------------------------------------------------------------
+# -
 # Feature registry
-# ---------------------------------------------------------------------------
+# -
 
 _FREE_FEATURES = frozenset({
     "ats_score",
@@ -101,9 +101,9 @@ PLAN_FEATURES = {
 _KEY_PLAN = "_user_plan"
 _KEY_EXPIRY = "_plan_expiry"
 
-# ---------------------------------------------------------------------------
+# -
 # Accessors
-# ---------------------------------------------------------------------------
+# -
 
 def get_plan() -> str:
     plan = st.session_state.get(_KEY_PLAN, FREE)
@@ -118,7 +118,7 @@ def get_plan_label() -> str:
     return PLAN_LABELS.get(get_plan(), "Free")
 
 def get_plan_emoji() -> str:
-    return PLAN_EMOJI.get(get_plan(), "⚪")
+    return PLAN_EMOJI.get(get_plan(), "")
 
 def is_feature_unlocked(feature: str) -> bool:
     return feature in PLAN_FEATURES.get(get_plan(), _FREE_FEATURES)
@@ -132,9 +132,9 @@ def days_remaining() -> Optional[int]:
     remaining = datetime.fromisoformat(expiry_str) - datetime.now()
     return max(0, int(remaining.total_seconds() / 3600))
 
-# ---------------------------------------------------------------------------
+# -
 # Plan upgrade — single point of truth
-# ---------------------------------------------------------------------------
+# -
 
 def unlock_plan(plan: str) -> None:
     """
@@ -160,9 +160,9 @@ def _set_plan_state(plan: str, duration_hours: Optional[int] = None) -> None:
     else:
         st.session_state.pop(_KEY_EXPIRY, None)
 
-# ---------------------------------------------------------------------------
+# -
 # Razorpay integration (plug in env vars to activate)
-# ---------------------------------------------------------------------------
+# -
 
 def create_razorpay_order(plan: str) -> Optional[dict]:
     """
