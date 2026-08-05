@@ -277,6 +277,161 @@ def generate_pdf(resume_text: str, candidate_name: str = "Candidate") -> bytes:
     return bytes(pdf.output())
 
 
+# ---------------------------------------------------------------------------
+# Premium PDF templates
+# ---------------------------------------------------------------------------
+
+# 11 templates: each is (display_name, theme_dict)
+TEMPLATES = {
+    "classic":        ("Classic",          {"hdr": (26,26,46),   "accent": (26,26,46),   "bar": (180,180,180), "body": (50,50,50)}),
+    "modern":         ("Modern Teal",       {"hdr": (26,83,92),   "accent": (26,83,92),   "bar": (26,163,170),  "body": (40,40,40)}),
+    "executive":      ("Executive Navy",    {"hdr": (10,20,50),   "accent": (10,20,50),   "bar": (180,150,60),  "body": (33,33,33)}),
+    "minimal":        ("Minimal",           {"hdr": (20,20,20),   "accent": (20,20,20),   "bar": (210,210,210), "body": (60,60,60)}),
+    "technical":      ("Technical",         {"hdr": (0,50,0),     "accent": (0,80,0),     "bar": (80,160,80),   "body": (40,40,40)}),
+    "data_scientist": ("Data Scientist",     {"hdr": (20,60,120),  "accent": (20,60,120),  "bar": (60,130,200),  "body": (40,40,40)}),
+    "consultant":     ("Consultant",        {"hdr": (60,30,90),   "accent": (60,30,90),   "bar": (150,80,200),  "body": (45,45,45)}),
+    "mba":            ("MBA Professional",  {"hdr": (80,40,10),   "accent": (80,40,10),   "bar": (180,100,30),  "body": (40,40,40)}),
+    "creative":       ("Creative",          {"hdr": (160,20,80),  "accent": (160,20,80),  "bar": (220,60,120),  "body": (40,40,40)}),
+    "academic":       ("Academic",          {"hdr": (30,30,30),   "accent": (50,50,120),  "bar": (150,150,200), "body": (55,55,55)}),
+    "student":        ("Student",           {"hdr": (0,100,80),   "accent": (0,120,100),  "bar": (80,200,180),  "body": (45,45,45)}),
+}
+
+
+def get_template_names() -> dict:
+    """Return {key: display_name} for the UI template selector."""
+    return {k: v[0] for k, v in TEMPLATES.items()}
+
+
+def generate_premium_pdf(
+    resume_text: str,
+    candidate_name: str = "Candidate",
+    template: str = "modern",
+) -> bytes:
+    """
+    Generate a styled premium PDF using one of 11 templates.
+
+    Args:
+        resume_text:    Complete tailored resume text.
+        candidate_name: Name for the document title.
+        template:       One of the keys in TEMPLATES.
+
+    Returns:
+        PDF file as bytes.
+    """
+    try:
+        from fpdf import FPDF
+    except ImportError:
+        raise ImportError("fpdf2 required: pip install fpdf2")
+
+    theme = TEMPLATES.get(template, TEMPLATES["modern"])[1]
+    hdr_rgb   = theme["hdr"]
+    accent_rgb = theme["accent"]
+    bar_rgb    = theme["bar"]
+    body_rgb   = theme["body"]
+
+    section_headers = {
+        "SUMMARY", "EXPERIENCE", "EDUCATION", "SKILLS",
+        "CERTIFICATIONS", "PROJECTS", "AWARDS", "VOLUNTEER",
+        "PUBLICATIONS", "PROFESSIONAL SUMMARY", "WORK EXPERIENCE",
+        "TECHNICAL SKILLS", "CORE COMPETENCIES",
+    }
+
+    def _san(t: str) -> str:
+        return t.encode("ascii", errors="ignore").decode("ascii")
+
+    class PremiumPDF(FPDF):
+        def header(self): pass
+        def footer(self): pass
+
+    pdf = PremiumPDF()
+    pdf.add_page()
+    pdf.set_auto_page_break(auto=True, margin=15)
+    pdf.set_margins(15, 10, 15)
+
+    # ---- Colored header block ----
+    pdf.set_fill_color(*hdr_rgb)
+    pdf.rect(0, 0, 210, 38, style="F")
+
+    lines = resume_text.split("\n")
+    first_lines = [l.strip() for l in lines[:5] if l.strip()]
+    name_line    = first_lines[0] if first_lines else _san(candidate_name)
+    title_line   = first_lines[1] if len(first_lines) > 1 and len(first_lines[1]) < 55 else ""
+    contact_line = next((l for l in first_lines[1:4] if "@" in l or "|" in l), "")
+
+    pdf.set_y(8)
+    pdf.set_font("Helvetica", "B", 20)
+    pdf.set_text_color(255, 255, 255)
+    pdf.cell(0, 10, _san(name_line), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    if title_line and title_line != contact_line:
+        pdf.set_font("Helvetica", "", 11)
+        pdf.set_text_color(220, 220, 220)
+        pdf.cell(0, 7, _san(title_line), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    if contact_line:
+        pdf.set_font("Helvetica", "", 8)
+        pdf.set_text_color(200, 200, 200)
+        pdf.cell(0, 6, _san(contact_line), align="C", new_x="LMARGIN", new_y="NEXT")
+
+    pdf.set_y(42)
+    pdf.ln(2)
+
+    # ---- Body ----
+    header_done = {name_line, title_line, contact_line}
+
+    for line in lines:
+        line_s = _san(line)
+        line_strip = line_s.strip()
+        if not line_strip:
+            pdf.ln(2)
+            continue
+        if line_strip in header_done:
+            continue
+
+        # Section header
+        if line_strip.upper() in section_headers or (line_strip.isupper() and 2 < len(line_strip) < 40):
+            pdf.ln(3)
+            pdf.set_font("Helvetica", "B", 11)
+            pdf.set_text_color(*accent_rgb)
+            pdf.cell(0, 7, line_strip.upper(), new_x="LMARGIN", new_y="NEXT")
+            pdf.set_draw_color(*bar_rgb)
+            pdf.set_line_width(0.5)
+            pdf.line(15, pdf.get_y(), 195, pdf.get_y())
+            pdf.ln(2)
+            continue
+
+        # Bullet
+        if line_strip.startswith(("-", "*", "•")):
+            bullet_text = line_strip.lstrip("-*• ").strip()
+            pdf.set_font("Helvetica", "", 9)
+            pdf.set_text_color(*body_rgb)
+            try:
+                pdf.multi_cell(0, 5, "  • " + bullet_text)
+            except Exception:
+                pass
+            continue
+
+        # Job/company line
+        if "|" in line_strip and any(c.isdigit() for c in line_strip):
+            pdf.set_font("Helvetica", "B", 10)
+            pdf.set_text_color(*accent_rgb)
+            try:
+                pdf.cell(0, 6, line_strip, new_x="LMARGIN", new_y="NEXT")
+            except Exception:
+                pass
+            continue
+
+        # Default
+        pdf.set_font("Helvetica", "", 9)
+        pdf.set_text_color(*body_rgb)
+        try:
+            pdf.multi_cell(0, 5, line_strip)
+        except Exception:
+            pass
+
+    return bytes(pdf.output())
+
+
 def generate_analysis_report(
     ats_before: dict,
     ats_after: dict,

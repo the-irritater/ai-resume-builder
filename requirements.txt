@@ -11,11 +11,17 @@ pdfplumber>=0.10.0
 python-docx>=1.0.0
 
 # Web App
-streamlit>=1.30.0
+streamlit>=1.36.0
 plotly>=5.18.0
 
 # Export
 fpdf2>=2.7.0
+
+# AI (optional — set GOOGLE_API_KEY to enable)
+google-generativeai>=0.5.0
+
+# Payments (optional — set RAZORPAY_KEY_ID + RAZORPAY_KEY_SECRET to enable)
+# razorpay>=1.3.0
 
 # Utilities
 numpy>=1.24.0
