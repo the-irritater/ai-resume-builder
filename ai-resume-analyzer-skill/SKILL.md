@@ -5,7 +5,7 @@ description: Analyze a resume (PDF, DOCX, or TXT) against a job description loca
 
 # AI Resume Analyzer & Job Matcher
 
-Evaluate how well a candidate's resume aligns with a target job description using 100% local Python NLP parsing, dictionary matching, fuzzy skill comparison, and an 8-factor weighted ATS compatibility estimate.
+Evaluate how well a candidate's resume aligns with a target job description using local Python NLP parsing, dictionary matching, fuzzy skill comparison, and an 8-factor weighted ATS compatibility estimate. In default mode, all processing runs 100% locally and offline with no network calls or paid APIs.
 
 ## When to Use This Skill
 Use this skill whenever a user asks to:
@@ -17,9 +17,15 @@ Use this skill whenever a user asks to:
 ## Guardrails & Disclaimers (Mandatory)
 1. **ATS Score Is an Estimate:** Always state clearly that the ATS compatibility score (`0–100`) is a local heuristic estimate based on 8 weighted factors—**not** an official score from Workday, Taleo, Greenhouse, Lever, or any employer's proprietary ATS.
 2. **No Fabrication:** Never invent, exaggerate, or suggest adding skills, tools, degrees, certifications, or work experience that the candidate does not genuinely possess. Recommendations must only advise highlighting real experience, reordering relevant bullets, clarifying existing skills, or identifying genuine learning gaps.
-3. **Privacy & PII Handling:** Resumes contain personal information (name, email, phone, LinkedIn/GitHub URLs). All processing in this skill runs strictly locally with no external API calls or persistent storage. Use `--redact-pii` whenever sharing, logging, or exporting reports where personal identifiers should be masked.
+3. **Privacy, Offline Scope & Storage Policy:** Resumes contain personal information (name, email, phone, LinkedIn/GitHub URLs).
+   - **Default Mode (Offline):** In default mode (without `--use-semantic`), all parsing, matching, and scoring run 100% locally and offline with zero external API calls or network downloads.
+   - **Optional Semantic Mode (`--use-semantic`):** If `--use-semantic` is passed and `sentence-transformers` is installed, the `SentenceTransformer` model (`all-MiniLM-L6-v2`) may be downloaded from Hugging Face on first run if it is not already cached locally.
+   - **Disk Storage:** Scripts do not retain or store resume data in any background database or cache; files are written to local disk **only** when `--output` is explicitly specified to save a report.
+   - **PII Redaction:** Use `--redact-pii` whenever saving, sharing, logging, or exporting reports where personal identifiers should be masked.
 
-## Dependencies
+## Requirements & Dependencies
+- **Minimum Python Version:** Python **3.10+** (uses PEP 604 `X | Y` union type annotations)
+
 Install lightweight local dependencies (no paid API keys required):
 ```bash
 pip install -r requirements.txt
@@ -54,7 +60,7 @@ python3 scripts/analyze_resume.py --resume path/to/resume.txt --jd-text "Job Tit
 | `--output` | No | stdout | Output path (writes `.md` and `.json` for `both`) |
 | `--redact-pii` | No | `false` | Masks candidate name, email, phone, LinkedIn, and GitHub |
 | `--fuzzy-threshold` | No | `82` | Fuzzy match threshold (`0–100`) |
-| `--use-semantic` | No | `false` | Optional `sentence-transformers` matching if installed |
+| `--use-semantic` | No | `false` | Optional `sentence-transformers` matching if installed (may download model weights on first run if not cached locally) |
 
 ## Expected Output
 - **Executive Summary:** Target role, estimated ATS score (`0–100`), grade (`Excellent`, `Good`, `Fair`, `Poor`), and overall match rate.

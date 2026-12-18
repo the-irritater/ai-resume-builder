@@ -186,8 +186,9 @@ def render_markdown_report(report: dict) -> str:
     recs_md = "\n".join(f"{idx}. {rec}" for idx, rec in enumerate(recs, 1)) or "1. Resume looks well-aligned with the target job description."
 
     privacy_notice = (
-        "All parsing, keyword extraction, skill matching, and ATS estimation ran 100% locally. "
-        "No resume text or personal data was sent to external APIs or stored persistently."
+        "In default mode, all parsing, keyword extraction, skill matching, and ATS estimation run 100% locally and offline "
+        "with no external API calls. (Optional `--use-semantic` mode may download `sentence-transformers` model weights on first run if uncached.) "
+        "No resume data is retained in any background database; report files are written to disk only when `--output` is explicitly specified."
         + (" Candidate PII fields were redacted in this report." if meta.get("pii_redacted") else "")
     )
 

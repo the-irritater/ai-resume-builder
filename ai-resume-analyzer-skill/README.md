@@ -1,6 +1,6 @@
 # AI Resume Analyzer & Job Matcher (Standalone Skill)
 
-A lightweight, 100% local AI Agent Skill for parsing resumes (`PDF`, `DOCX`, `TXT`), analyzing job descriptions, estimating ATS compatibility, identifying matched and missing skills, and producing structured Markdown or JSON reports—with **zero paid APIs** or UI dependencies.
+A lightweight, local AI Agent Skill for parsing resumes (`PDF`, `DOCX`, `TXT`), analyzing job descriptions, estimating ATS compatibility, identifying matched and missing skills, and producing structured Markdown or JSON reports—with **zero paid APIs**, **100% offline default execution**, and no UI dependencies.
 
 ## Features
 - **Multi-format Resume Parsing:** Extracts text and sections from `.pdf` (`pdfplumber`), `.docx` (`python-docx`, paragraphs + tables), and `.txt`/`.md`.
@@ -8,9 +8,11 @@ A lightweight, 100% local AI Agent Skill for parsing resumes (`PDF`, `DOCX`, `TX
 - **Boundary-Safe Skill & Keyword Matching:** Exact word-boundary matching (accurately handles `C++`, `C#`, `R`, `SQL`, and prevents `java` from false-matching `javascript`) plus `rapidfuzz` fuzzy matching.
 - **8-Factor ATS Compatibility Estimate:** Transparent weighted scoring with explicit disclosure that it is a heuristic estimate, not an official ATS score.
 - **Skill Gap Analysis:** Separates missing **required** skills from missing **preferred** skills and tracks JD action-verb alignment.
-- **Privacy Controls:** Runs completely locally; supports `--redact-pii` to mask candidate name, email, phone, LinkedIn, and GitHub in generated reports.
+- **Privacy Controls:** Runs 100% locally and offline in default mode (optional `--use-semantic` may download a `SentenceTransformer` model on first run if not already cached); writes nothing to disk unless `--output` is explicitly passed; supports `--redact-pii` to mask candidate name, email, phone, LinkedIn, and GitHub in generated reports.
 
 ## Installation
+
+Requires **Python 3.10+**.
 
 ```bash
 pip install -r requirements.txt

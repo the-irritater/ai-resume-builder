@@ -73,4 +73,4 @@
 2. Bridge missing tools/platforms (airflow, azure, bigquery, dbt, gcp): mention equivalent tools you have genuinely used or add hands-on projects using them.
 
 ## 6. Privacy & Local Processing Notice
-All parsing, keyword extraction, skill matching, and ATS estimation ran 100% locally. No resume text or personal data was sent to external APIs or stored persistently. Candidate PII fields were redacted in this report.
+In default mode, all parsing, keyword extraction, skill matching, and ATS estimation run 100% locally and offline with no external API calls. (Optional `--use-semantic` mode may download `sentence-transformers` model weights on first run if uncached.) No resume data is retained in any background database; report files are written to disk only when `--output` is explicitly specified. Candidate PII fields were redacted in this report.

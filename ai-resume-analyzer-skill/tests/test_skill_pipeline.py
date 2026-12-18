@@ -18,7 +18,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 from analyze_resume import analyze, render_markdown_report  # noqa: E402
-from ats_scorer import ATS_DISCLAIMER, calculate_ats_score  # noqa: E402
+from ats_scorer import ATS_DISCLAIMER, _score_experience, calculate_ats_score  # noqa: E402
 from jd_parser import JDParseError, parse_jd, parse_jd_file  # noqa: E402
 from keyword_extractor import extract_keywords, get_required_vs_preferred  # noqa: E402
 from resume_parser import (  # noqa: E402
@@ -268,3 +268,46 @@ def test_cli_end_to_end_json_and_error_exit(tmp_path):
     )
     assert err_proc.returncode == 1
     assert "Error:" in err_proc.stderr
+
+
+def test_experience_excludes_education_dates():
+    # Resume with 1 year of work experience and 4 years in Education (2018 - 2022)
+    resume_with_edu_dates = """
+JANE DOE
+Data Analyst
+jane@example.com
+
+SUMMARY
+Entry-level Data Analyst skilled in SQL and Python.
+
+EXPERIENCE
+Junior Analyst | Northstar Corp | 2024 - 2025
+- Built SQL dashboards and cleaned datasets.
+
+EDUCATION
+Bachelor of Science in Statistics
+Metro University | 2018 - 2022
+"""
+    parsed = parse_resume(resume_with_edu_dates, input_type="text")
+    jd_kw = {"experience": [{"min_years": 4}]}
+    # 1 year work vs 4 required -> ratio 0.25 -> score 0.3 (would be 1.0 if 2018-2022 were counted)
+    assert _score_experience(parsed, jd_kw) == 0.3
+
+    # Resume with no EXPERIENCE section at all, only EDUCATION date range
+    fresh_grad_resume = """
+FRESH GRAD
+Data Analyst
+grad@example.com
+
+SUMMARY
+Statistics graduate seeking Data Analyst role.
+
+EDUCATION
+Bachelor of Science in Statistics
+Metro University | 2018 - 2022
+
+SKILLS
+SQL, Python
+"""
+    parsed_grad = parse_resume(fresh_grad_resume, input_type="text")
+    assert _score_experience(parsed_grad, jd_kw) == 0.3

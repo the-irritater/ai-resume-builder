@@ -229,9 +229,54 @@ def _score_formatting(parsed_resume: dict) -> float:
     return score / max(checks, 1)
 
 
+_NON_WORK_SECTIONS = frozenset({"education", "certifications", "awards", "publications"})
+
+_EDU_LINE_RE = re.compile(
+    r"\b(?:bachelor|master|b\.?s\.?|b\.?a\.?|m\.?s\.?|m\.?b\.?a\.?|ph\.?d\.?|phd|"
+    r"associate\s+degree|degree|university|college|high\s+school|diploma|gpa|coursework)\b",
+    re.IGNORECASE,
+)
+_WORK_ROLE_RE = re.compile(
+    r"\b(?:analyst|engineer|developer|manager|intern|internship|consultant|"
+    r"specialist|coordinator|assistant|director|lead|architect|administrator|"
+    r"researcher|scientist|officer|associate\s+(?:analyst|engineer|manager|consultant|director))\b",
+    re.IGNORECASE,
+)
+
+
+def _get_experience_texts(parsed_resume: dict) -> tuple[str, str]:
+    """
+    Return (mention_text, date_range_text) scoped to work-relevant sections so
+    education date ranges (e.g., 2018 - 2022 in EDUCATION) are not counted as work experience.
+    """
+    resume_text = parsed_resume.get("cleaned", "")
+    sections = parsed_resume.get("sections", {})
+
+    if not sections or "full" in sections:
+        filtered_lines = [
+            line
+            for line in resume_text.splitlines()
+            if not (_EDU_LINE_RE.search(line) and not _WORK_ROLE_RE.search(line))
+        ]
+        return resume_text, "\n".join(filtered_lines)
+
+    mention_parts = [
+        text
+        for name, text in sections.items()
+        if name not in _NON_WORK_SECTIONS and text
+    ]
+    mention_text = "\n".join(mention_parts)
+
+    if "experience" in sections:
+        date_range_text = sections["experience"]
+    else:
+        date_range_text = mention_text
+
+    return mention_text, date_range_text
+
+
 def _score_experience(parsed_resume: dict, jd_keywords: dict) -> float:
     """Score years-of-experience alignment between resume and JD."""
-    resume_text = parsed_resume.get("cleaned", "")
     jd_experience = jd_keywords.get("experience", [])
     if not jd_experience:
         return 0.7
@@ -243,20 +288,26 @@ def _score_experience(parsed_resume: dict, jd_keywords: dict) -> float:
     if required_years == 0:
         return 0.7
 
-    resume_exp = extract_years_experience(resume_text)
+    mention_text, date_range_text = _get_experience_texts(parsed_resume)
+    resume_exp = extract_years_experience(mention_text)
     resume_years = max(
         (exp.get("min_years", 0) for exp in resume_exp if isinstance(exp, dict)),
         default=0,
     )
 
     current_year = datetime.now().year
-    date_ranges = re.findall(r"(\d{4})\s*[-–]\s*(?:(\d{4})|[Pp]resent|[Cc]urrent)", resume_text)
+    date_ranges = re.findall(
+        r"(\d{4})\s*[-–]\s*(?:(\d{4})|[Pp]resent|[Cc]urrent)",
+        date_range_text,
+    )
     if date_ranges:
         total_years = 0
         for start, end in date_ranges:
+            start_year = int(start)
             end_year = int(end) if end else current_year
-            if end_year >= int(start):
-                total_years += end_year - int(start)
+            if 1950 <= start_year <= end_year <= current_year + 1:
+                effective_end = min(end_year, current_year)
+                total_years += max(0, effective_end - start_year)
         resume_years = max(resume_years, total_years)
 
     ratio = resume_years / required_years
