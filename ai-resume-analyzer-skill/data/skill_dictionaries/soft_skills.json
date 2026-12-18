@@ -1,0 +1,32 @@
+{
+    "communication": [
+        "communication", "written communication", "verbal communication",
+        "presentation", "public speaking", "storytelling",
+        "technical writing", "documentation", "reporting"
+    ],
+    "leadership": [
+        "leadership", "mentoring", "coaching", "team management",
+        "delegation", "decision-making", "strategic thinking",
+        "conflict resolution", "people management"
+    ],
+    "collaboration": [
+        "collaboration", "teamwork", "cross-functional",
+        "stakeholder management", "interpersonal skills",
+        "relationship building", "team player", "partnership"
+    ],
+    "problem_solving": [
+        "problem-solving", "critical thinking", "analytical thinking",
+        "troubleshooting", "root cause analysis", "debugging",
+        "logical reasoning", "creative problem solving"
+    ],
+    "organization": [
+        "time management", "prioritization", "multitasking",
+        "project management", "planning", "organization",
+        "deadline management", "self-management", "attention to detail"
+    ],
+    "adaptability": [
+        "adaptability", "flexibility", "agile", "fast learner",
+        "growth mindset", "resilience", "open-minded",
+        "continuous learning", "self-motivated"
+    ]
+}

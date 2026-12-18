@@ -1,0 +1,42 @@
+{
+    "cloud_platforms": [
+        "aws", "amazon web services", "azure", "microsoft azure",
+        "gcp", "google cloud platform", "google cloud",
+        "heroku", "digitalocean", "linode", "vercel", "netlify"
+    ],
+    "cloud_services": [
+        "s3", "ec2", "lambda", "rds", "redshift", "glue",
+        "sagemaker", "emr", "athena", "quicksight",
+        "azure data factory", "azure synapse", "azure ml",
+        "bigquery", "cloud functions", "cloud storage", "dataflow",
+        "vertex ai", "cloud sql"
+    ],
+    "data_warehouses": [
+        "snowflake", "redshift", "bigquery", "synapse",
+        "databricks", "firebolt", "clickhouse", "teradata"
+    ],
+    "devops": [
+        "docker", "kubernetes", "jenkins", "ci/cd",
+        "github actions", "gitlab ci", "terraform",
+        "ansible", "prometheus", "grafana"
+    ],
+    "version_control": [
+        "git", "github", "gitlab", "bitbucket",
+        "version control", "branching", "pull requests"
+    ],
+    "project_management": [
+        "jira", "confluence", "trello", "asana",
+        "monday.com", "notion", "clickup", "basecamp",
+        "microsoft project", "smartsheet"
+    ],
+    "communication_tools": [
+        "slack", "teams", "microsoft teams", "zoom",
+        "google meet", "miro", "figma"
+    ],
+    "data_tools": [
+        "jupyter", "jupyter notebook", "google colab", "vs code",
+        "rstudio", "pycharm", "anaconda", "conda",
+        "dbt", "airflow", "prefect", "dagster", "mlflow",
+        "great expectations", "dvc"
+    ]
+}

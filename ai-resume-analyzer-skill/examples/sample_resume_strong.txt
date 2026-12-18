@@ -1,0 +1,36 @@
+ALEX RIVERA
+Data Analyst
+alex.rivera@example.com | (555) 010-2468 | linkedin.com/in/alexrivera-sample | github.com/alexrivera-sample
+Austin, TX
+
+SUMMARY
+Data Analyst with 3+ years of experience analyzing large datasets, building interactive dashboards in Tableau and Power BI, and automating reporting pipelines using SQL and Python (pandas, numpy, matplotlib, seaborn). Skilled in statistical analysis, A/B testing, hypothesis testing, and communicating insights to non-technical stakeholders.
+
+EXPERIENCE
+
+Data Analyst | Northstar Retail Analytics | 2023 - Present
+- Analyzed 5M+ customer transaction rows using SQL (window functions, CTEs) and Python to identify retention trends
+- Built and maintained interactive dashboards in Tableau and Power BI for marketing and product KPI tracking
+- Designed and evaluated A/B testing experiments using hypothesis testing and regression analysis, increasing conversion by 14%
+- Automated weekly reporting pipelines with Python and Git, reducing manual effort by 40%
+- Implemented data quality validation checks and documented metric definitions across cross-functional teams
+- Presented quarterly data-driven recommendations to executive stakeholders
+
+Junior Data Analyst | BrightPath Insights | 2021 - 2023
+- Queried PostgreSQL and Snowflake data warehouses to support ad-hoc business intelligence requests
+- Cleaned and transformed survey datasets with 100,000+ records using pandas and numpy
+- Created automated Excel reporting templates with pivot tables and VLOOKUP for operations teams
+- Collaborated with engineering and product teams to define KPIs and monitor reporting accuracy
+
+EDUCATION
+Bachelor of Science in Statistics
+Metro State University | 2021
+- Relevant Coursework: Probability, Regression Analysis, Database Management, Experimental Design
+
+SKILLS
+Technical: SQL, Python, pandas, numpy, matplotlib, seaborn, Tableau, Power BI, Excel, A/B testing, hypothesis testing, regression, statistics, data warehousing, data visualization
+Tools: Snowflake, Git, Jupyter Notebook, PostgreSQL, AWS
+Soft Skills: communication, presentation, cross-functional collaboration, stakeholder management, problem-solving
+
+CERTIFICATIONS
+- Google Data Analytics Professional Certificate

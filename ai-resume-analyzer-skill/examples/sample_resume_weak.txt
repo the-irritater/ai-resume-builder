@@ -1,0 +1,22 @@
+JORDAN TAYLOR
+Frontend Web Developer
+jordan.taylor@example.com | (555) 019-8765
+Portland, OR
+
+SUMMARY
+Web developer with 3 years of experience building responsive single-page applications with React and Node.js. Focused on UI accessibility and clean component architecture.
+
+EXPERIENCE
+
+Frontend Developer | PixelCraft Studio | 2022 - Present
+- Built responsive web interfaces using JavaScript, TypeScript, React, HTML, and CSS
+- Integrated REST APIs built with Express.js and MongoDB
+- Wrote unit tests and managed source code in GitHub
+- Deployed containerized web apps using Docker
+
+EDUCATION
+Bachelor of Arts in Graphic Design
+Cascade College | 2021
+
+SKILLS
+JavaScript, TypeScript, React, Node.js, HTML, CSS, MongoDB, Docker, Git

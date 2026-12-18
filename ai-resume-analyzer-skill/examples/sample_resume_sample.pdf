@@ -1,0 +1,90 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2699 >>
+stream
+BT
+/F1 9.5 Tf
+45 765 Td
+11.5 TL
+(ALEX RIVERA) Tj
+T* (Data Analyst) Tj
+T* (alex.rivera@example.com | \(555\) 010-2468 | linkedin.com/in/alexrivera-sample |) Tj
+T* (github.com/alexrivera-sample) Tj
+T* (Austin, TX) Tj
+T* () Tj
+T* (SUMMARY) Tj
+T* (Data Analyst with 3+ years of experience analyzing large datasets, building) Tj
+T* (interactive dashboards in Tableau and Power BI, and automating reporting pipelines) Tj
+T* (using SQL and Python \(pandas, numpy, matplotlib, seaborn\). Skilled in statistical) Tj
+T* (analysis, A/B testing, hypothesis testing, and communicating insights to non-) Tj
+T* (technical stakeholders.) Tj
+T* () Tj
+T* (EXPERIENCE) Tj
+T* () Tj
+T* (Data Analyst | Northstar Retail Analytics | 2023 - Present) Tj
+T* (- Analyzed 5M+ customer transaction rows using SQL \(window functions, CTEs\) and) Tj
+T* (Python to identify retention trends) Tj
+T* (- Built and maintained interactive dashboards in Tableau and Power BI for marketing) Tj
+T* (and product KPI tracking) Tj
+T* (- Designed and evaluated A/B testing experiments using hypothesis testing and) Tj
+T* (regression analysis, increasing conversion by 14%) Tj
+T* (- Automated weekly reporting pipelines with Python and Git, reducing manual effort by) Tj
+T* (40%) Tj
+T* (- Implemented data quality validation checks and documented metric definitions across) Tj
+T* (cross-functional teams) Tj
+T* (- Presented quarterly data-driven recommendations to executive stakeholders) Tj
+T* () Tj
+T* (Junior Data Analyst | BrightPath Insights | 2021 - 2023) Tj
+T* (- Queried PostgreSQL and Snowflake data warehouses to support ad-hoc business) Tj
+T* (intelligence requests) Tj
+T* (- Cleaned and transformed survey datasets with 100,000+ records using pandas and) Tj
+T* (numpy) Tj
+T* (- Created automated Excel reporting templates with pivot tables and VLOOKUP for) Tj
+T* (operations teams) Tj
+T* (- Collaborated with engineering and product teams to define KPIs and monitor) Tj
+T* (reporting accuracy) Tj
+T* () Tj
+T* (EDUCATION) Tj
+T* (Bachelor of Science in Statistics) Tj
+T* (Metro State University | 2021) Tj
+T* (- Relevant Coursework: Probability, Regression Analysis, Database Management,) Tj
+T* (Experimental Design) Tj
+T* () Tj
+T* (SKILLS) Tj
+T* (Technical: SQL, Python, pandas, numpy, matplotlib, seaborn, Tableau, Power BI, Excel,) Tj
+T* (A/B testing, hypothesis testing, regression, statistics, data warehousing, data) Tj
+T* (visualization) Tj
+T* (Tools: Snowflake, Git, Jupyter Notebook, PostgreSQL, AWS) Tj
+T* (Soft Skills: communication, presentation, cross-functional collaboration, stakeholder) Tj
+T* (management, problem-solving) Tj
+T* () Tj
+T* (CERTIFICATIONS) Tj
+T* (- Google Data Analytics Professional Certificate) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000002992 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3062
+%%EOF

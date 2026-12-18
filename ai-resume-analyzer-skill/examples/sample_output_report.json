@@ -1,0 +1,308 @@
+{
+  "meta": {
+    "target_role": "Data Analyst",
+    "pii_redacted": true,
+    "local_execution_only": true,
+    "candidate": {
+      "email": "[REDACTED]",
+      "phone": "[REDACTED]",
+      "linkedin": "[REDACTED]",
+      "github": "[REDACTED]",
+      "name": "[REDACTED]"
+    }
+  },
+  "ats_estimate": {
+    "total_score": 85.1,
+    "grade": "Excellent",
+    "is_estimate": true,
+    "disclaimer": "Heuristic Estimate Only: This ATS compatibility score is an approximate 8-factor local calculation. It is NOT an official score from Workday, Taleo, Greenhouse, Lever, or any employer's proprietary ATS.",
+    "breakdown": {
+      "keyword_match": 70.4,
+      "required_skills": 87.5,
+      "section_completeness": 100.0,
+      "action_verbs": 85.7,
+      "title_alignment": 100.0,
+      "education_match": 82.0,
+      "formatting": 87.5,
+      "experience_relevance": 100.0
+    },
+    "weights": {
+      "keyword_match": 0.3,
+      "required_skills": 0.2,
+      "section_completeness": 0.1,
+      "action_verbs": 0.1,
+      "title_alignment": 0.1,
+      "education_match": 0.08,
+      "formatting": 0.05,
+      "experience_relevance": 0.07
+    },
+    "suggestions": [
+      "Address missing technical skills (airflow, etl): highlight any real project or coursework experience you already have with these, or treat them as priority learning gaps before applying.",
+      "Bridge missing tools/platforms (airflow, azure, bigquery, dbt, gcp): mention equivalent tools you have genuinely used or add hands-on projects using them."
+    ]
+  },
+  "skill_match": {
+    "overall_match_rate": 0.7561,
+    "matched": [
+      {
+        "keyword": "a/b testing",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "data visualization",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "data warehousing",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "hypothesis testing",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "matplotlib",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "numpy",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "pandas",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "power bi",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "python",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "regression",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "seaborn",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "sql",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "statistics",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "tableau",
+        "category": "technical_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "communication",
+        "category": "soft_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "presentation",
+        "category": "soft_skills",
+        "method": "exact"
+      },
+      {
+        "keyword": "aws",
+        "category": "tools_platforms",
+        "method": "exact"
+      },
+      {
+        "keyword": "git",
+        "category": "tools_platforms",
+        "method": "exact"
+      },
+      {
+        "keyword": "snowflake",
+        "category": "tools_platforms",
+        "method": "exact"
+      }
+    ],
+    "partial": [],
+    "missing": [
+      {
+        "keyword": "airflow",
+        "category": "technical_skills"
+      },
+      {
+        "keyword": "etl",
+        "category": "technical_skills"
+      },
+      {
+        "keyword": "airflow",
+        "category": "tools_platforms"
+      },
+      {
+        "keyword": "azure",
+        "category": "tools_platforms"
+      },
+      {
+        "keyword": "bigquery",
+        "category": "tools_platforms"
+      },
+      {
+        "keyword": "dbt",
+        "category": "tools_platforms"
+      },
+      {
+        "keyword": "gcp",
+        "category": "tools_platforms"
+      },
+      {
+        "keyword": "version control",
+        "category": "tools_platforms"
+      }
+    ],
+    "missing_required": [],
+    "missing_preferred": [
+      "airflow",
+      "azure",
+      "bigquery",
+      "dbt",
+      "etl",
+      "gcp",
+      "version control"
+    ],
+    "by_category": {
+      "technical_skills": {
+        "total": 16,
+        "matched": 14.0,
+        "rate": 0.875
+      },
+      "soft_skills": {
+        "total": 2,
+        "matched": 2.0,
+        "rate": 1.0
+      },
+      "tools_platforms": {
+        "total": 9,
+        "matched": 3.0,
+        "rate": 0.3333333333333333
+      },
+      "action_verbs": {
+        "total": 14,
+        "matched": 12,
+        "rate": 0.8571428571428571
+      }
+    },
+    "jd_action_verbs": [
+      "analyzed",
+      "automated",
+      "collaborated",
+      "delivered",
+      "documented",
+      "guided",
+      "identified",
+      "implemented",
+      "maintained",
+      "monitored",
+      "presented",
+      "reported",
+      "tested",
+      "tracked"
+    ],
+    "resume_action_verbs": [
+      "analyzed",
+      "automated",
+      "collaborated",
+      "documented",
+      "identified",
+      "implemented",
+      "maintained",
+      "monitored",
+      "presented",
+      "reported",
+      "tested",
+      "tracked"
+    ]
+  },
+  "jd_extracted": {
+    "technical_skills": [
+      "a/b testing",
+      "airflow",
+      "data visualization",
+      "data warehousing",
+      "etl",
+      "hypothesis testing",
+      "matplotlib",
+      "numpy",
+      "pandas",
+      "power bi",
+      "python",
+      "regression",
+      "seaborn",
+      "sql",
+      "statistics",
+      "tableau"
+    ],
+    "tools_platforms": [
+      "airflow",
+      "aws",
+      "azure",
+      "bigquery",
+      "dbt",
+      "gcp",
+      "git",
+      "snowflake",
+      "version control"
+    ],
+    "soft_skills": [
+      "communication",
+      "presentation"
+    ],
+    "education": [
+      "bachelor's degree in statistics, mathematics, computer science, economics, or related quantitative field"
+    ],
+    "experience": [
+      {
+        "text": "2+ years of experience",
+        "min_years": 2,
+        "context": "ience, economics, or related quantitative field\n- 2+ years of experience in data analysis or business intelligence\n- profi"
+      }
+    ]
+  },
+  "resume_summary": {
+    "word_count": 278,
+    "sections_found": [
+      "summary",
+      "experience",
+      "education",
+      "skills",
+      "certifications"
+    ],
+    "section_completeness": {
+      "summary": true,
+      "experience": true,
+      "education": true,
+      "skills": true,
+      "score": 1.0,
+      "missing": []
+    }
+  },
+  "recommendations": [
+    "Address missing technical skills (airflow, etl): highlight any real project or coursework experience you already have with these, or treat them as priority learning gaps before applying.",
+    "Bridge missing tools/platforms (airflow, azure, bigquery, dbt, gcp): mention equivalent tools you have genuinely used or add hands-on projects using them."
+  ]
+}

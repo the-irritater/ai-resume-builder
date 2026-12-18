@@ -1,0 +1,7 @@
+# Lightweight local runtime dependencies (no paid APIs or web UI required)
+pdfplumber>=0.10.0
+python-docx>=1.0.0
+rapidfuzz>=3.0.0
+
+# Optional for running the test suite:
+# pytest>=7.0.0

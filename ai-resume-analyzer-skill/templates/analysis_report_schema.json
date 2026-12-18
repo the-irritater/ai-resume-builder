@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ResumeAnalysisReport",
+  "type": "object",
+  "required": [
+    "meta",
+    "ats_estimate",
+    "skill_match",
+    "resume_summary",
+    "recommendations"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "target_role": { "type": "string" },
+        "pii_redacted": { "type": "boolean" },
+        "local_execution_only": { "type": "boolean" },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "email": { "type": "string" },
+            "phone": { "type": "string" },
+            "linkedin": { "type": "string" },
+            "github": { "type": "string" }
+          }
+        }
+      }
+    },
+    "ats_estimate": {
+      "type": "object",
+      "properties": {
+        "total_score": { "type": "number" },
+        "grade": { "type": "string" },
+        "is_estimate": { "type": "boolean" },
+        "disclaimer": { "type": "string" },
+        "breakdown": { "type": "object" },
+        "weights": { "type": "object" }
+      }
+    },
+    "skill_match": {
+      "type": "object",
+      "properties": {
+        "overall_match_rate": { "type": "number" },
+        "matched": { "type": "array" },
+        "partial": { "type": "array" },
+        "missing": { "type": "array" },
+        "missing_required": { "type": "array" },
+        "missing_preferred": { "type": "array" },
+        "by_category": { "type": "object" },
+        "jd_action_verbs": { "type": "array" },
+        "resume_action_verbs": { "type": "array" }
+      }
+    },
+    "resume_summary": {
+      "type": "object",
+      "properties": {
+        "word_count": { "type": "integer" },
+        "sections_found": { "type": "array" },
+        "section_completeness": { "type": "object" }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

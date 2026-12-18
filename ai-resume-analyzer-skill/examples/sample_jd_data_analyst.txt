@@ -1,0 +1,34 @@
+Job Title: Data Analyst
+
+Company: Horizon Analytics Corp.
+
+Location: Remote
+
+About the Role:
+We are looking for a Data Analyst to join our Business Intelligence team. You will analyze large datasets, build interactive dashboards, and deliver actionable insights for product, marketing, and operations teams.
+
+Responsibilities:
+- Analyze large datasets using SQL and Python to identify trends and actionable insights
+- Build and maintain interactive dashboards in Tableau and Power BI for executive stakeholders
+- Collaborate with cross-functional teams to define and track KPIs
+- Automate recurring reports and data pipelines
+- Perform A/B testing and statistical analysis to guide product decisions
+- Present findings to non-technical stakeholders and document metric definitions
+- Monitor data quality and implement validation checks
+
+Requirements:
+- Bachelor's degree in Statistics, Mathematics, Computer Science, Economics, or related quantitative field
+- 2+ years of experience in data analysis or business intelligence
+- Proficiency in SQL (complex queries, window functions, CTEs)
+- Strong skills in Python (pandas, numpy, matplotlib, seaborn)
+- Experience with Tableau or Power BI for data visualization
+- Solid understanding of statistics (hypothesis testing, regression, A/B testing)
+- Strong communication and presentation skills
+- Familiarity with data warehousing concepts
+
+Preferred Qualifications:
+- Experience with cloud platforms (AWS, GCP, or Azure)
+- Knowledge of Snowflake or BigQuery
+- Experience with Git version control
+- Familiarity with ETL tools such as Airflow or dbt
+- Google Data Analytics Professional Certificate

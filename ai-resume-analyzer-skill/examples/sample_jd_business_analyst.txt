@@ -1,0 +1,28 @@
+Job Title: Business Analyst
+
+Company: Meridian Financial Services
+
+Location: Hybrid
+
+About the Role:
+We are seeking a Business Analyst to bridge business stakeholders and engineering teams by gathering requirements, analyzing workflows, and translating needs into functional specifications.
+
+Responsibilities:
+- Gather and document business requirements through stakeholder interviews
+- Analyze existing processes and identify automation opportunities
+- Create functional specifications, user stories, and acceptance criteria
+- Conduct user acceptance testing (UAT) and build reporting dashboards
+- Track KPIs and support data-driven decision making
+
+Requirements:
+- Bachelor's degree in Business Administration, Finance, Information Systems, or related field
+- 3+ years of experience as a Business Analyst
+- Strong proficiency in SQL and Microsoft Excel (pivot tables, VLOOKUP)
+- Experience with Tableau or Power BI
+- Excellent written and verbal communication skills
+- Experience with Agile methodology and JIRA
+
+Preferred Qualifications:
+- Experience with Confluence and process mapping
+- Experience with Python or R for ad-hoc analysis
+- Familiarity with financial systems
